@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "users": { ".read": "auth != null", "$uid": { ".write": "auth.uid === $uid" } },
+    "presence": { ".read": "auth != null", "$uid": { ".write": "auth.uid === $uid" } },
+    "invites": {
+      "$to": {
+        ".read": "auth.uid === $to",
+        "$from": { ".write": "auth.uid === $to || auth.uid === $from" }
+      }
+    },
+    "userGame": { "$uid": { ".read": "auth.uid === $uid", ".write": "auth != null" } },
+    "games": {
+      "$gid": {
+        ".read": "auth != null",
+        ".write": "auth != null && (data.exists() ? (data.child('p1').val() === auth.uid || data.child('p2').val() === auth.uid) : (newData.child('p1').val() === auth.uid || newData.child('p2').val() === auth.uid))"
+      }
+    }
+  }
+}

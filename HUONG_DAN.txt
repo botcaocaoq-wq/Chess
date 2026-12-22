@@ -1,0 +1,29 @@
+CÀI SERVER MIỄN PHÍ (Firebase, gói Spark, không cần thẻ)
+
+1. Vào https://console.firebase.google.com , đăng nhập Google, bấm Create project.
+2. Build > Authentication > Get started > bật Email/Password.
+3. Build > Realtime Database > Create Database > chọn Singapore > locked mode.
+4. Mở tab Rules, xóa hết, dán toàn bộ nội dung file rules.json, bấm Publish.
+5. Project settings (bánh răng) > Your apps > biểu tượng </> > đặt tên > Register.
+   Chép apiKey, authDomain, databaseURL, projectId, appId vào FIREBASE_CONFIG
+   trong file js/config.js. Nếu không thấy databaseURL, chép địa chỉ
+   ở đầu trang Realtime Database.
+
+CHẠY TRÊN MÁY (Visual Studio Code)
+- File > Open Folder > chọn thư mục co-online.
+- Cài tiện ích "Live Server", bấm chuột phải index.html > Open with Live Server.
+
+ĐƯA LÊN RENDER
+1. Đưa thư mục này lên một repo GitHub (index.html nằm ở gốc repo).
+2. Vào https://render.com > New > Static Site > chọn repo.
+3. Build Command: để trống. Publish Directory: .  (một dấu chấm)
+4. Sau khi có link, vào Firebase > Authentication > Settings > Authorized domains,
+   thêm tên miền ...onrender.com.
+
+CHƠI THỬ MỘT MÌNH
+- Mở link ở một cửa sổ thường và một cửa sổ ẩn danh, tạo 2 tài khoản khác nhau.
+
+LƯU Ý
+- Điểm được tính trên máy người chơi. Người rành lập trình có thể sửa điểm của
+  chính mình, nên chỉ phù hợp chơi với bạn bè.
+- Chưa có đồng hồ tính giờ.

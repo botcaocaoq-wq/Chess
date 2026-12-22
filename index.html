@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cờ Vua và Cờ Vây Online</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body><main>
+<h2>♞ Cờ Vua &amp; ⚫ Cờ Vây Online</h2>
+
+<div id="setup" class="card" hidden>
+<b>Chưa cấu hình server.</b> Mở file này bằng Notepad và điền <code>js/config.js</code> theo file hướng dẫn.
+</div>
+
+<div id="login" class="card" hidden>
+<div class="row"><input id="name" placeholder="Tên (3-16 chữ, số, _)" maxlength="16" autocomplete="username">
+<input id="pass" type="password" placeholder="Mật khẩu (từ 6 ký tự)" autocomplete="current-password"></div>
+<p><label><input type="checkbox" id="keep" checked> Lưu tài khoản trên máy này</label></p>
+<div class="row"><button class="go" id="btnLogin">Đăng nhập</button><button id="btnReg">Tạo tài khoản</button></div>
+</div>
+<div id="err"></div>
+
+<div id="lobby" hidden>
+<div class="card row"><span id="me" class="row" style="flex:1"></span>
+<button id="btnExport">Xuất dữ liệu</button><button id="btnOut">Đăng xuất</button></div>
+<div class="card row">Chế độ xếp hạng: <button id="tabChess" class="on">Cờ Vua</button><button id="tabGo">Cờ Vây</button></div>
+<div class="cols">
+<div class="card"><b>Người đang online</b> (bấm vào tên để mời)<div id="online"></div></div>
+<div class="card"><b>Bảng xếp hạng server</b><div id="rank"></div></div>
+</div>
+</div>
+
+<div id="game" hidden>
+<div class="card"><div id="players"></div><b id="status"></b></div>
+<div id="chess"></div><canvas id="goban" width="760" height="760"></canvas>
+<div class="row card" id="actions"></div>
+</div>
+
+<dialog id="dlg"><div id="dlgBody"></div><div class="row" id="dlgBtns"></div></dialog>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/luat-co-vay.js"></script>
+<script src="js/tien-ich.js"></script>
+<script src="js/tai-khoan.js"></script>
+<script src="js/sanh.js"></script>
+<script src="js/loi-moi.js"></script>
+<script src="js/van-co.js"></script>
+<script src="js/ban-co-vua.js"></script>
+<script src="js/ban-co-vay.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
