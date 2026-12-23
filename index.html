@@ -3,13 +3,31 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cờ Vua và Cờ Vây Online</title>
-<link rel="stylesheet" href="css/style.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#eee;font:15px system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:12px}
+button,input{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #555;background:#222;color:#eee}
+button{cursor:pointer}button:hover{border-color:#e8a02c}button.on,button.go{background:#c9731a;border-color:#e8a02c}
+.card{background:#1b1b1b;border:1px solid #333;border-radius:12px;padding:14px;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
+.item{display:flex;gap:8px;align-items:center;padding:6px;border-bottom:1px solid #2a2a2a}
+.item span.g{flex:1}.player{cursor:pointer}.player:hover{background:#262626}
+dialog{background:#1b1b1b;color:#eee;border:1px solid #e8a02c;border-radius:12px;max-width:340px}
+#chess{display:grid;grid-template-columns:repeat(8,1fr);width:min(92vw,520px);aspect-ratio:1;margin:auto}
+#chess div{display:flex;align-items:center;justify-content:center;font-size:min(8vw,46px);cursor:pointer;line-height:1;aspect-ratio:1}
+.l{background:#e9d3ac}.d{background:#a9784f}.sel{box-shadow:inset 0 0 0 4px #2b7}.hint{box-shadow:inset 0 0 0 4px #27c}
+.last{filter:brightness(1.2) sepia(.4)}.chk{background:#d55!important}
+.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}.b{color:#111}
+#goban{display:block;margin:auto;width:min(94vw,560px);background:#d8a65a;border-radius:6px;cursor:pointer}
+#err{color:#f88;min-height:1.3em}[hidden]{display:none!important}
+</style>
 </head>
 <body><main>
 <h2>♞ Cờ Vua &amp; ⚫ Cờ Vây Online</h2>
 
 <div id="setup" class="card" hidden>
-<b>Chưa cấu hình server.</b> Mở file này bằng Notepad và điền <code>js/config.js</code> theo file hướng dẫn.
+<b>Chưa cấu hình server.</b> Điền <code>FIREBASE_CONFIG</code> trong file theo file hướng dẫn.
 </div>
 
 <div id="login" class="card" hidden>
@@ -43,15 +61,362 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="js/config.js"></script>
-<script src="js/luat-co-vay.js"></script>
-<script src="js/tien-ich.js"></script>
-<script src="js/tai-khoan.js"></script>
-<script src="js/sanh.js"></script>
-<script src="js/loi-moi.js"></script>
-<script src="js/van-co.js"></script>
-<script src="js/ban-co-vua.js"></script>
-<script src="js/ban-co-vay.js"></script>
-<script src="js/main.js"></script>
+<script>
+// ====== CẤU HÌNH FIREBASE ======
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBLlWN26YGpfbm077kvxTgGUKGdm7DOdSA",
+  authDomain: "chess-b3d4b.firebaseapp.com",
+  databaseURL: "https://chess-b3d4b-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "chess-b3d4b",
+  appId: "1:349318737011:web:1e6d69d0286633f3bb4e06"
+};
+</script>
+<script>
+// Luật cờ vây
+const KOMI = 7.5;
+function neighbors(i, n) {
+  const x = i % n, y = (i / n) | 0, r = [];
+  if (x > 0) r.push(i - 1); if (x < n - 1) r.push(i + 1);
+  if (y > 0) r.push(i - n); if (y < n - 1) r.push(i + n);
+  return r;
+}
+function group(b, i, n) {
+  const stones = [i], seen = new Set(stones), libs = new Set();
+  for (let k = 0; k < stones.length; k++)
+    for (const j of neighbors(stones[k], n)) {
+      if (b[j] === ".") libs.add(j);
+      else if (b[j] === b[i] && !seen.has(j)) { seen.add(j); stones.push(j); }
+    }
+  return { stones, libs: libs.size };
+}
+function newGo(n) {
+  const board = Array(n * n).fill(".");
+  return { n, board, turn: "B", passes: 0, caps: { B: 0, W: 0 }, history: new Set([board.join("")]), last: -1 };
+}
+// trả về null nếu hợp lệ, ngược lại trả về lý do
+function goPlay(s, m) {
+  if (m === "resume") { s.passes = 0; return null; }
+  const me = s.turn, op = me === "B" ? "W" : "B";
+  if (m === "pass") { s.passes++; s.turn = op; s.last = -1; return null; }
+  const i = +m;
+  if (s.board[i] !== ".") return "Ô đã có quân";
+  const b = s.board.slice(); b[i] = me; let taken = 0;
+  for (const j of neighbors(i, s.n))
+    if (b[j] === op) { const g = group(b, j, s.n); if (!g.libs) { g.stones.forEach(k => b[k] = "."); taken += g.stones.length; } }
+  if (!group(b, i, s.n).libs) return "Nước tự sát không được phép";
+  const key = b.join("");
+  if (s.history.has(key)) return "Luật Ko: không được lặp lại thế cờ cũ";
+  s.history.add(key); s.board = b; s.caps[me] += taken; s.passes = 0; s.turn = op; s.last = i;
+  return null;
+}
+// luật tính điểm vùng (quân sống + đất), Trắng được cộng komi
+function goScore(s, dead) {
+  const b = s.board.map((c, i) => dead[i] ? "." : c), score = { B: 0, W: KOMI }, seen = new Set(), owner = {};
+  for (let i = 0; i < b.length; i++) {
+    if (b[i] !== ".") { score[b[i]]++; continue; }
+    if (seen.has(i)) continue;
+    const area = [i], edge = new Set(); seen.add(i);
+    for (let k = 0; k < area.length; k++)
+      for (const j of neighbors(area[k], s.n)) {
+        if (b[j] !== ".") edge.add(b[j]);
+        else if (!seen.has(j)) { seen.add(j); area.push(j); }
+      }
+    if (edge.size === 1) { const c = [...edge][0]; score[c] += area.length; area.forEach(k => owner[k] = c); }
+  }
+  return { ...score, owner };
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const fail = e => { const m = { "auth/email-already-in-use": "Tên này đã có người dùng", "auth/invalid-credential": "Sai tên hoặc mật khẩu", "auth/weak-password": "Mật khẩu cần ít nhất 6 ký tự" }; $("err").textContent = m[e.code] || e.message || e; };
+const fresh = () => ({ elo: 1000, w: 0, l: 0, d: 0 });
+const TYPE = { chess: "Cờ Vua", go: "Cờ Vây" };
+
+// huy hiệu hạng: 5 bậc bạc rồi 5 bậc vàng
+function badge(elo) {
+  const lv = Math.max(0, Math.min(9, Math.floor((elo - 900) / 100)));
+  const gold = lv > 4, k = lv % 5, c = gold ? "#ffc53d" : "#cfd3d8", bg = gold ? "#c4561a" : "#4a4d52";
+  const star = (x, y, r) => `<polygon fill="${c}" points="${[...Array(10)].map((_, i) => { const a = i * Math.PI / 5, q = i % 2 ? r * .45 : r; return (x + q * Math.sin(a)) + "," + (y - q * Math.cos(a)); }).join(" ")}"/>`;
+  let inner = k === 4 ? star(20, 19, 10) : [...Array(Math.min(k + 1, 3))].map((_, i) => `<path d="M12 ${14 + i * 6}l8 5 8-5" fill="none" stroke="${c}" stroke-width="3"/>`).join("");
+  if (k === 3) inner += star(20, 10, 5);
+  const title = (gold ? "Vàng " : "Bạc ") + (k + 1);
+  return `<svg width="34" height="34" viewBox="0 0 40 40"><title>${title}</title><polygon points="20,1 37,10 37,30 20,39 3,30 3,10" fill="${bg}" stroke="${c}" stroke-width="2"/>${inner}</svg>`;
+}
+
+function modal(html, buttons) {
+  $("dlgBody").innerHTML = html; $("dlgBtns").innerHTML = "";
+  for (const [label, fn] of buttons) {
+    const b = document.createElement("button"); b.textContent = label;
+    b.onclick = () => { $("dlg").close(); fn && fn(); }; $("dlgBtns").append(b);
+  }
+  if (!$("dlg").open) $("dlg").showModal();
+}
+
+let db, auth, uid, users = {}, online = {}, tab = "chess", gid = null, G = null, sel = null, listeners = [];
+const watch = (path, fn) => { const r = db.ref(path); r.on("value", s => fn(s.val()), fail); listeners.push(r); };
+</script>
+<script>
+async function sign(register) {
+  $("err").textContent = "";
+  const name = $("name").value.trim(), pw = $("pass").value;
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(name)) return fail("Tên gồm 3-16 chữ không dấu, số hoặc _");
+  const email = name.toLowerCase() + "@cochoi.example";
+  try {
+    await auth.setPersistence($("keep").checked ? "local" : "session");
+    if (register) {
+      const c = await auth.createUserWithEmailAndPassword(email, pw);
+      await db.ref("users/" + c.user.uid).set({ name, chess: fresh(), go: fresh() });
+    } else await auth.signInWithEmailAndPassword(email, pw);
+  } catch (e) { fail(e); }
+}
+$("btnLogin").onclick = () => sign(false);
+$("btnReg").onclick = () => sign(true);
+$("btnOut").onclick = async () => { await db.ref("presence/" + uid).remove(); auth.signOut(); };
+$("btnExport").onclick = () => {
+  const { done, ...data } = users[uid] || {};
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ ...data, exportedAt: new Date().toISOString() }, null, 2)], { type: "application/json" }));
+  a.download = (data.name || "tai_khoan") + ".json"; a.click();
+};
+</script>
+<script>
+$("tabChess").onclick = () => setTab("chess");
+$("tabGo").onclick = () => setTab("go");
+function setTab(t) { tab = t; $("tabChess").classList.toggle("on", t === "chess"); $("tabGo").classList.toggle("on", t === "go"); drawLobby(); }
+
+function stop() {
+  listeners.forEach(r => r.off()); listeners = []; uid = gid = G = null; users = {}; online = {};
+  if ($("dlg").open) $("dlg").close();
+  $("login").hidden = false; $("lobby").hidden = $("game").hidden = true;
+}
+
+function start(u) {
+  stop(); uid = u.uid; $("login").hidden = true; $("lobby").hidden = false; $("pass").value = "";
+  watch("users", v => { users = Object.fromEntries(Object.entries(v || {}).filter(([, u]) => u.name && u.chess && u.go)); announce(); drawLobby(); settle(); });
+  watch(".info/connected", c => { if (c) { announced = false; announce(); } });
+  watch("presence", v => { online = v || {}; drawLobby(); if (G) drawGame(); });
+  watch("invites/" + uid, showInvite);
+  watch("userGame/" + uid, openGame);
+}
+let announced = false;
+function announce() {
+  if (announced || !users[uid]) return;
+  announced = true;
+  const r = db.ref("presence/" + uid);
+  r.onDisconnect().remove().then(() => r.set({ name: users[uid].name, busy: !!(G && !G.result) })).catch(fail);
+}
+
+function drawLobby() {
+  const me = users[uid]; if (!me) return;
+  $("me").innerHTML = badge(me[tab].elo) + `<b>${esc(me.name)}</b> ${me[tab].elo} điểm · ${me[tab].w} thắng, ${me[tab].l} thua, ${me[tab].d} hòa`;
+  const others = Object.entries(online).filter(([id]) => id !== uid && users[id]);
+  $("online").innerHTML = others.map(([id, p]) => `<div class="item player" data-id="${esc(id)}">${badge(users[id][tab].elo)}<span class="g">${esc(users[id].name)}</span><small>${p.busy ? "đang chơi" : "🟢 rảnh"}</small></div>`).join("") || "<p>Chưa có ai khác online.</p>";
+  $("online").querySelectorAll(".player").forEach(e => e.onclick = () => choose(e.dataset.id));
+  $("rank").innerHTML = Object.values(users).sort((a, b) => b[tab].elo - a[tab].elo).slice(0, 50)
+    .map((p, i) => `<div class="item">${i + 1}. ${badge(p[tab].elo)}<span class="g">${esc(p.name)}</span><b>${p[tab].elo}</b></div>`).join("");
+}
+</script>
+<script>
+function choose(to) {
+  if (online[to]?.busy) return modal("<p>Người này đang trong ván.</p>", [["Đóng"]]);
+  const send = (type, size) => () => db.ref(`invites/${to}/${uid}`).set({ type, size, ts: Date.now() })
+    .then(() => modal(`<p>Đã gửi lời mời, chờ ${esc(users[to].name)} chấp nhận.</p>`, [["Đóng"], ["Hủy lời mời", () => db.ref(`invites/${to}/${uid}`).remove()]])).catch(fail);
+  modal(`<p>Chọn chế độ chơi với <b>${esc(users[to].name)}</b></p>`, [["Cờ Vua", send("chess", 8)], ["Cờ Vây 9×9", send("go", 9)], ["Cờ Vây 13×13", send("go", 13)], ["Cờ Vây 19×19", send("go", 19)], ["Đóng"]]);
+}
+
+function showInvite(v) {
+  if (!v || (G && !G.result)) return;
+  const [from, inv] = Object.entries(v)[0];
+  if (!users[from]) return setTimeout(() => uid && showInvite(v), 500);
+  const ref = db.ref(`invites/${uid}/${from}`);
+  if (!online[from] && Date.now() - inv.ts > 60000) return ref.remove();
+  const mode = inv.type === "chess" ? "Cờ Vua" : `Cờ Vây ${inv.size}×${inv.size}`;
+  modal(`<p>📩 <b>${esc(users[from].name)}</b> mời bạn chơi <b>${mode}</b></p>`,
+    [["Chấp nhận", () => accept(from, inv)], ["Từ chối", () => ref.remove()]]);
+}
+
+async function accept(from, inv) {
+  await db.ref(`invites/${uid}/${from}`).remove();
+  if (!online[from] || online[from].busy) return modal("<p>Người mời không còn rảnh.</p>", [["Đóng"]]);
+  const id = db.ref("games").push().key;
+  const [p1, p2] = Math.random() < .5 ? [uid, from] : [from, uid];
+  await db.ref("games/" + id).set({ type: inv.type, size: inv.size, p1, p2, r1: users[p1][inv.type].elo, r2: users[p2][inv.type].elo });
+  await db.ref("userGame/" + from).set(id);
+  await db.ref("userGame/" + uid).set(id);
+}
+</script>
+<script>
+let gameRef = null;
+function openGame(id) {
+  if (gameRef) gameRef.off();
+  gid = id; G = null; sel = null; gameRef = null;
+  if (!id) { $("game").hidden = true; $("lobby").hidden = false; return; }
+  gameRef = db.ref("games/" + id); listeners.push(gameRef);
+  gameRef.on("value", s => {
+    if (!s.val()) return;
+    const first = !G; G = s.val(); sel = null;
+    if (first && $("dlg").open) $("dlg").close();
+    $("lobby").hidden = true; $("game").hidden = false;
+    db.ref("presence/" + uid + "/busy").set(!G.result);
+    drawGame(); settle();
+  }, fail);
+}
+
+// thay đổi ván cờ một cách an toàn (hai máy không ghi đè nhau)
+const update = fn => db.ref("games/" + gid).transaction(g => { if (!g) return g; if (g.result) return; return fn(g) === false ? undefined : g; }).catch(fail);
+const push = (m, count) => update(g => { const a = g.moves || []; if (a.length !== count) return false; g.moves = [...a, m]; delete g.draw; delete g.ok; if (m === "resume") delete g.dead; });
+
+function replay() {
+  const moves = G.moves || [];
+  if (G.type === "chess") {
+    const c = new Chess();
+    moves.forEach(m => c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }));
+    return c;
+  }
+  const s = newGo(G.size); moves.forEach(m => goPlay(s, m)); return s;
+}
+
+// cộng/trừ điểm Elo, mỗi ván chỉ tính một lần
+function settle() {
+  if (!G || !G.result || !users[uid]) return;
+  const id = gid, g = G, first = g.p1 === uid;
+  if (users[uid].done?.[id]) return;
+  const s = g.result === "draw" ? .5 : g.result === uid ? 1 : 0;
+  const mine = first ? g.r1 : g.r2, their = first ? g.r2 : g.r1;
+  const delta = Math.round(32 * (s - 1 / (1 + 10 ** ((their - mine) / 400))));
+  db.ref("users/" + uid).transaction(u => {
+    if (!u) return u; if (u.done?.[id]) return;
+    const r = u[g.type]; r.elo = Math.max(100, r.elo + delta); r[s === 1 ? "w" : s === 0 ? "l" : "d"]++;
+    u.done = { ...u.done, [id]: true }; return u;
+  }).catch(fail);
+}
+
+function drawGame() {
+  const isChess = G.type === "chess", first = G.p1 === uid, opp = first ? G.p2 : G.p1;
+  const st = replay(), count = (G.moves || []).length;
+  const turn = isChess ? (st.turn() === "w" ? G.p1 : G.p2) : (st.turn === "B" ? G.p1 : G.p2);
+  const scoring = !isChess && st.passes >= 2;
+
+  // kết thúc ván theo luật cờ vua
+  if (isChess && !G.result) {
+    const end = st.in_checkmate() ? [turn === G.p1 ? G.p2 : G.p1, "Chiếu hết"]
+      : st.in_stalemate() ? ["draw", "Hết nước đi (pat)"]
+      : st.insufficient_material() ? ["draw", "Không đủ quân chiếu hết"]
+      : st.in_threefold_repetition() ? ["draw", "Lặp thế cờ 3 lần"]
+      : st.in_draw() ? ["draw", "Luật 50 nước"] : null;
+    if (end) update(g => { g.result = end[0]; g.why = end[1]; });
+  }
+
+  const name = id => esc(users[id]?.name || "?");
+  const col = isChess ? ["Trắng", "Đen"] : ["Đen", "Trắng"];
+  $("players").innerHTML = `${col[0]}: <b>${name(G.p1)}</b> · ${col[1]}: <b>${name(G.p2)}</b>` +
+    (isChess ? "" : `<br>Bắt quân: Đen ${st.caps.B}, Trắng ${st.caps.W} · Komi ${KOMI}`);
+  let text = turn === uid ? "Lượt của bạn" : "Lượt đối thủ";
+  if (isChess && st.in_check()) text += " · CHIẾU!";
+  let score = null;
+  if (scoring) {
+    score = goScore(st, G.dead || {});
+    text = `Tính điểm: Đen ${score.B}, Trắng ${score.W}. Bấm vào đám quân chết để đánh dấu, rồi cả hai bấm Đồng ý.` + (G.ok?.[uid] ? " (Bạn đã đồng ý)" : "");
+  }
+  if (G.result) text = (G.result === "draw" ? "Hòa" : G.result === uid ? "🏆 Bạn thắng" : "Bạn thua") + " · " + G.why;
+  if (!G.result && !online[opp]) text += " · Đối thủ đang mất kết nối";
+  $("status").textContent = text;
+
+  const acts = [];
+  if (G.result) acts.push(["Về sảnh", () => db.ref("userGame/" + uid).remove()]);
+  else {
+    if (!isChess && !scoring && turn === uid) acts.push(["Bỏ lượt", () => push("pass", count)]);
+    if (scoring) {
+      acts.push(["Đồng ý kết quả", () => update(g => {
+        g.ok = { ...g.ok, [uid]: true };
+        if (g.ok[g.p1] && g.ok[g.p2]) { const sc = goScore(replay(), g.dead || {}); g.result = sc.B > sc.W ? g.p1 : g.p2; g.why = `Đen ${sc.B} - Trắng ${sc.W}`; }
+      })]);
+      acts.push(["Không đồng ý, chơi tiếp", () => push("resume", count)]);
+    }
+    if (isChess) {
+      if (G.draw === opp) acts.push(["Chấp nhận hòa", () => update(g => { g.result = "draw"; g.why = "Hai bên đồng ý hòa"; })]);
+      else acts.push([G.draw === uid ? "Đã xin hòa..." : "Xin hòa", () => update(g => { g.draw = uid; })]);
+    }
+    acts.push(["Đầu hàng", () => modal("<p>Bạn chắc chắn đầu hàng?</p>", [["Đầu hàng", () => update(g => { g.result = opp; g.why = "Đối phương đầu hàng"; })], ["Không"]])]);
+    if (!online[opp]) acts.push(["Nhận thắng (sau 60 giây)", () => setTimeout(() => { if (!online[opp]) update(g => { g.result = uid; g.why = "Đối thủ rời ván"; }); }, 60000)]);
+  }
+  $("actions").innerHTML = "";
+  acts.forEach(([label, fn]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = fn; $("actions").append(b); });
+
+  $("chess").hidden = !isChess; $("goban").hidden = isChess;
+  if (isChess) drawChess(st, turn === uid && !G.result, first, count);
+  else drawGo(st, score, turn === uid && !G.result && !scoring, scoring && !G.result, count);
+}
+</script>
+<script>
+const PIECE = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟\uFE0E" };
+function drawChess(c, myTurn, white, count) {
+  const box = $("chess"); box.innerHTML = "";
+  const last = (G.moves || [])[count - 1] || "";
+  const targets = sel ? c.moves({ square: sel, verbose: true }) : [];
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    const f = white ? x : 7 - x, r = white ? 8 - y : y + 1, sq = "abcdefgh"[f] + r, p = c.get(sq), d = document.createElement("div");
+    d.className = (x + y) % 2 ? "d" : "l"; d.dataset.sq = sq;
+    if (p) d.innerHTML = `<span class="${p.color}">${PIECE[p.type]}</span>`;
+    if (sq === sel) d.classList.add("sel");
+    if (targets.some(m => m.to === sq)) d.classList.add("hint");
+    if (last.slice(0, 2) === sq || last.slice(2, 4) === sq) d.classList.add("last");
+    if (p && p.type === "k" && p.color === c.turn() && c.in_check()) d.classList.add("chk");
+    d.onclick = () => {
+      if (!myTurn) return;
+      const move = targets.find(m => m.to === sq);
+      if (move) {
+        if (!move.promotion) return push(sel + sq, count);
+        const from = sel;
+        return modal("<p>Phong cấp thành:</p>", [["Hậu", "q"], ["Xe", "r"], ["Tượng", "b"], ["Mã", "n"]].map(([l, k]) => [l, () => push(from + sq + k, count)]));
+      }
+      sel = p && p.color === c.turn() ? sq : null; drawChess(c, myTurn, white, count);
+    };
+    box.append(d);
+  }
+}
+</script>
+<script>
+function drawGo(s, score, myTurn, scoring, count) {
+  const cv = $("goban"), x = cv.getContext("2d"), n = s.n, gap = cv.width / (n + 1), dead = G.dead || {};
+  const pos = i => [gap * (i % n + 1), gap * (((i / n) | 0) + 1)];
+  x.clearRect(0, 0, cv.width, cv.height); x.strokeStyle = "#432"; x.lineWidth = 1.5;
+  for (let k = 1; k <= n; k++) { x.beginPath(); x.moveTo(gap, gap * k); x.lineTo(gap * n, gap * k); x.moveTo(gap * k, gap); x.lineTo(gap * k, gap * n); x.stroke(); }
+  const stars = n === 9 ? [2, 4, 6] : n === 13 ? [3, 6, 9] : [3, 9, 15];
+  x.fillStyle = "#432"; stars.forEach(a => stars.forEach(b => { x.beginPath(); x.arc(gap * (a + 1), gap * (b + 1), 4, 0, 7); x.fill(); }));
+  s.board.forEach((c, i) => {
+    const [px, py] = pos(i);
+    if (c !== ".") {
+      x.globalAlpha = dead[i] ? .35 : 1; x.fillStyle = c === "B" ? "#111" : "#f5f5f5";
+      x.beginPath(); x.arc(px, py, gap * .46, 0, 7); x.fill(); x.globalAlpha = 1;
+    }
+    if (i === s.last) { x.strokeStyle = "#e33"; x.lineWidth = 3; x.beginPath(); x.arc(px, py, gap * .2, 0, 7); x.stroke(); }
+    if (score?.owner[i]) { x.fillStyle = score.owner[i] === "B" ? "#111" : "#fff"; x.fillRect(px - gap * .12, py - gap * .12, gap * .24, gap * .24); }
+  });
+  cv.onclick = e => {
+    const r = cv.getBoundingClientRect(), k = cv.width / r.width;
+    const gx = Math.round((e.clientX - r.left) * k / gap) - 1, gy = Math.round((e.clientY - r.top) * k / gap) - 1;
+    if (gx < 0 || gy < 0 || gx >= n || gy >= n) return;
+    const i = gy * n + gx;
+    if (scoring && s.board[i] !== ".") {
+      const st = group(s.board, i, n).stones;
+      return update(g => { g.dead = { ...g.dead }; const on = !g.dead[i]; st.forEach(j => on ? g.dead[j] = true : delete g.dead[j]); delete g.ok; });
+    }
+    if (!myTurn) return;
+    const err = goPlay({ ...s, board: s.board.slice(), caps: { ...s.caps }, history: new Set(s.history) }, i);
+    $("err").textContent = err || "";
+    if (!err) push(String(i), count);
+  };
+}
+</script>
+<script>
+// Khởi động (nạp sau cùng)
+if (!FIREBASE_CONFIG.apiKey) $("setup").hidden = false;
+else {
+  firebase.initializeApp(FIREBASE_CONFIG); auth = firebase.auth(); db = firebase.database();
+  auth.onAuthStateChanged(u => u ? start(u) : stop());
+}
+</script>
 </body>
 </html>
