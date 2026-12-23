@@ -68,7 +68,10 @@ const FIREBASE_CONFIG = {
   authDomain: "chess-b3d4b.firebaseapp.com",
   databaseURL: "https://chess-b3d4b-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "chess-b3d4b",
-  appId: "1:349318737011:web:1e6d69d0286633f3bb4e06"
+  storageBucket: "chess-b3d4b.firebasestorage.app",
+  messagingSenderId: "349318737011",
+  appId: "1:349318737011:web:1e6d69d0286633f3bb4e06",
+  measurementId: "G-C8EMPPYKD4"
 };
 </script>
 <script>
@@ -350,7 +353,7 @@ function drawGame() {
 }
 </script>
 <script>
-const PIECE = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟\uFE0E" };
+const PIECE = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟︎" };
 function drawChess(c, myTurn, white, count) {
   const box = $("chess"); box.innerHTML = "";
   const last = (G.moves || [])[count - 1] || "";
