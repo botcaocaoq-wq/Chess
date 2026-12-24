@@ -1,29 +1,34 @@
-CÀI SERVER MIỄN PHÍ (Firebase, gói Spark, không cần thẻ)
+CẬP NHẬT BẢN MỚI (làm đủ 2 bước)
 
-1. Vào https://console.firebase.google.com , đăng nhập Google, bấm Create project.
-2. Build > Authentication > Get started > bật Email/Password.
-3. Build > Realtime Database > Create Database > chọn Singapore > locked mode.
-4. Mở tab Rules, xóa hết, dán toàn bộ nội dung file rules.json, bấm Publish.
-5. Project settings (bánh răng) > Your apps > biểu tượng </> > đặt tên > Register.
-   Chép apiKey, authDomain, databaseURL, projectId, appId vào FIREBASE_CONFIG
-   trong file js/config.js. Nếu không thấy databaseURL, chép địa chỉ
-   ở đầu trang Realtime Database.
+BƯỚC 1 - Firebase (BẮT BUỘC, nếu không phòng nhiều người và ván mới sẽ lỗi permission_denied)
+  Realtime Database > tab Rules > xóa hết > dán nội dung file rules.json > Publish.
 
-CHẠY TRÊN MÁY (Visual Studio Code)
-- File > Open Folder > chọn thư mục co-online.
-- Cài tiện ích "Live Server", bấm chuột phải index.html > Open with Live Server.
+BƯỚC 2 - GitHub
+  Giải nén, mở thư mục co, nhấn Ctrl+A, rồi KÉO THẢ tất cả (cả thư mục) vào
+  https://github.com/botcaocaoq-wq/Chess/upload/main > Commit changes.
+  Phải kéo thả, KHÔNG dùng nút "choose your files" (nút đó không chọn được thư mục).
+  Đợi 2 phút rồi mở web, nhấn Ctrl+F5.
 
-ĐƯA LÊN RENDER
-1. Đưa thư mục này lên một repo GitHub (index.html nằm ở gốc repo).
-2. Vào https://render.com > New > Static Site > chọn repo.
-3. Build Command: để trống. Publish Directory: .  (một dấu chấm)
-4. Sau khi có link, vào Firebase > Authentication > Settings > Authorized domains,
-   thêm tên miền ...onrender.com.
+CẤU TRÚC
+  index.html, config.js (cấu hình Firebase), rules.json
+  css/        giao diện
+  anh/        vân gỗ, emoji, ngựa
+  luat/       luật từng loại cờ
+  ban-co/     vẽ bàn cờ
+  van/        ván đấu: mở ván, nước đi, giờ, điểm, hiển thị
+  tinh-nang/  mời chơi, phòng, AI, emoji, âm thanh, avatar, đồng hồ
+  he-thong/   tài khoản, sảnh, khởi động
+  Cờ úp: quân úp đi theo vị trí đang đứng; đi xong mới lật; Sĩ, Tượng đã lật được qua sông.
 
-CHƠI THỬ MỘT MÌNH
-- Mở link ở một cửa sổ thường và một cửa sổ ẩn danh, tạo 2 tài khoản khác nhau.
+LUẬT CÁ NGỰA ĐANG DÙNG
+  - Đổ 1 hoặc 6 mới được xuất quân. Đổ 6 được đổ tiếp.
+  - Không nhảy qua ngựa khác. Đến đúng ô ngựa đối thủ thì đá về chuồng.
+  - Phải dừng đúng cửa chuồng, rồi đổ số nào lên bậc đó (lên tiếp phải đổ số cao hơn).
+  - Thắng khi 4 ngựa đứng ở bậc 6, 5, 4, 3.
+
+CỜ VÂY 2v2
+  Người vào phòng lần lượt là Đen, Trắng, Đen, Trắng. Mỗi người đánh 2 quân rồi tới người kế.
 
 LƯU Ý
-- Điểm được tính trên máy người chơi. Người rành lập trình có thể sửa điểm của
-  chính mình, nên chỉ phù hợp chơi với bạn bè.
-- Chưa có đồng hồ tính giờ.
+  - 2v2, cá ngựa và đấu AI không tính điểm xếp hạng.
+  - Đấu AI: key lưu trên máy bạn, không gửi lên Firebase. Đừng đưa key cho người khác.

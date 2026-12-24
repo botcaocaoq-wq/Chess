@@ -2,17 +2,19 @@
   "rules": {
     "users": { ".read": "auth != null", "$uid": { ".write": "auth.uid === $uid" } },
     "presence": { ".read": "auth != null", "$uid": { ".write": "auth.uid === $uid" } },
-    "invites": {
-      "$to": {
-        ".read": "auth.uid === $to",
-        "$from": { ".write": "auth.uid === $to || auth.uid === $from" }
+    "invites": { "$to": { ".read": "auth.uid === $to", "$from": { ".write": "auth.uid === $to || auth.uid === $from" } } },
+    "rooms": {
+      ".read": "auth != null",
+      "$host": {
+        ".write": "auth.uid === $host || (auth != null && data.exists() && newData.exists())",
+        "members": { "$m": { ".write": "auth.uid === $m" } }
       }
     },
     "userGame": { "$uid": { ".read": "auth.uid === $uid", ".write": "auth != null" } },
     "games": {
       "$gid": {
         ".read": "auth != null",
-        ".write": "auth != null && (data.exists() ? (data.child('p1').val() === auth.uid || data.child('p2').val() === auth.uid) : (newData.child('p1').val() === auth.uid || newData.child('p2').val() === auth.uid))"
+        ".write": "auth != null && (data.exists() ? data.child('who').child(auth.uid).exists() : newData.child('who').child(auth.uid).exists())"
       }
     }
   }

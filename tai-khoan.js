@@ -1,3 +1,4 @@
+// ===== TÀI KHOẢN =====
 async function sign(register) {
   $("err").textContent = "";
   const name = $("name").value.trim(), pw = $("pass").value;
