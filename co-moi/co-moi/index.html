@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cờ Online: Vua, Vây, Cá Ngựa</title>
+<link rel="stylesheet" href="styles/main.css?v=6">
+</head>
+<body><main>
+<h2>♞ Cờ Vua · 帥 Cờ Tướng · ⚫ Cờ Vây · 🐎 Cá Ngựa</h2>
+<div id="setup" class="card" hidden><b>Chưa cấu hình server.</b> Điền <code>FIREBASE_CONFIG</code> trong file settings.js.</div>
+
+<div id="login" class="card" hidden>
+<div class="row"><input id="name" placeholder="Tên (3-16 chữ, số, _)" maxlength="16" autocomplete="username">
+<input id="pass" type="password" placeholder="Mật khẩu (từ 6 ký tự)" autocomplete="current-password"></div>
+<p><label><input type="checkbox" id="keep" checked> Lưu tài khoản trên máy này</label></p>
+<div class="row"><button class="go" id="btnLogin">Đăng nhập</button><button id="btnReg">Tạo tài khoản</button></div>
+</div>
+<div id="err"></div>
+
+<div id="lobby" hidden>
+<div class="card row"><span id="me" class="row" style="flex:1"></span>
+<button id="btnAvatar">🖼 Đổi ảnh đại diện</button><button id="btnExport">Xuất dữ liệu</button><button id="btnOut">Đăng xuất</button></div>
+<div class="card row"><button class="go" id="btnRoom">👥 Tạo phòng (cá ngựa, vây 2v2)</button><button id="btnAI">🤖 Đấu với máy AI</button></div>
+<div class="card"><b>Phòng đang chờ</b><div id="rooms"></div></div>
+<div class="card row">Xếp hạng: <button id="tabChess" class="on">Cờ Vua</button><button id="tabXq">Cờ Tướng</button><button id="tabUp">Cờ Úp</button><button id="tabGo">Cờ Vây</button></div>
+<div class="cols">
+<div class="card"><b>Người đang online</b> (bấm vào tên để mời 1v1)<div id="online"></div></div>
+<div class="card"><b>Bảng xếp hạng server</b><div id="rank"></div></div>
+</div>
+</div>
+
+<div id="game" hidden>
+<div class="card"><div id="players"></div><div id="clocks"></div><b id="status"></b></div>
+<div class="stage"><div class="board" id="chess"></div></div>
+<div class="stage"><div class="board xq"><canvas id="tuong" width="900" height="990"></canvas></div></div>
+<div class="stage"><div class="board"><canvas id="goban" width="900" height="900"></canvas></div></div>
+<div class="stage"><div class="board" id="ngua"></div></div>
+<div id="dice"></div>
+<div class="row card" id="actions"></div>
+<div class="row card"><span id="emojis" class="row" style="flex:1"></span><button id="btnSound"></button></div>
+</div>
+<div id="bubbles"></div>
+<dialog id="dlg"><div id="dlgBody"></div><div class="row" id="dlgBtns"></div></dialog>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="settings.js?v=6"></script>
+<script src="core/utils.js?v=6"></script>
+<script src="features/audio.js?v=6"></script>
+<script src="rules/go-rules.js?v=6"></script>
+<script src="rules/chess-rules.js?v=6"></script>
+<script src="rules/xiangqi-rules.js?v=6"></script>
+<script src="rules/ludo-rules.js?v=6"></script>
+<script src="features/clock.js?v=6"></script>
+<script src="core/account.js?v=6"></script>
+<script src="features/profile.js?v=6"></script>
+<script src="core/lobby.js?v=6"></script>
+<script src="features/invite.js?v=6"></script>
+<script src="features/rooms.js?v=6"></script>
+<script src="match/open.js?v=6"></script>
+<script src="match/moves.js?v=6"></script>
+<script src="match/replay.js?v=6"></script>
+<script src="match/timer.js?v=6"></script>
+<script src="match/rating.js?v=6"></script>
+<script src="match/render.js?v=6"></script>
+<script src="match/sounds.js?v=6"></script>
+<script src="boards/chess-board.js?v=6"></script>
+<script src="boards/xiangqi-board.js?v=6"></script>
+<script src="boards/go-board.js?v=6"></script>
+<script src="boards/ludo-board.js?v=6"></script>
+<script src="features/reactions.js?v=6"></script>
+<script src="features/bot.js?v=6"></script>
+<script src="core/start.js?v=6"></script>
+</body>
+</html>

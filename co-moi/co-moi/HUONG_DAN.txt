@@ -1,0 +1,34 @@
+CẬP NHẬT BẢN MỚI (làm đủ 2 bước)
+
+BƯỚC 1 - Firebase (BẮT BUỘC, nếu không phòng nhiều người và ván mới sẽ lỗi permission_denied)
+  Realtime Database > tab Rules > xóa hết > dán nội dung file rules.json > Publish.
+
+BƯỚC 2 - GitHub
+  Giải nén, mở thư mục co, nhấn Ctrl+A, rồi KÉO THẢ tất cả (cả thư mục) vào
+  https://github.com/botcaocaoq-wq/Chess/upload/main > Commit changes.
+  Phải kéo thả, KHÔNG dùng nút "choose your files" (nút đó không chọn được thư mục).
+  Đợi 2 phút rồi mở web, nhấn Ctrl+F5.
+
+CẤU TRÚC
+  index.html, settings.js (cấu hình Firebase), rules.json
+  styles/    giao diện
+  images/    vân gỗ, emoji, ngựa
+  rules/     luật từng loại cờ
+  boards/    vẽ bàn cờ
+  match/     ván đấu
+  features/  mời chơi, phòng, AI, emoji, âm thanh, ảnh đại diện, đồng hồ
+  core/      tài khoản, sảnh, khởi động
+  Cờ úp: quân úp đi theo vị trí đang đứng; đi xong mới lật; Sĩ, Tượng đã lật được qua sông.
+
+LUẬT CÁ NGỰA ĐANG DÙNG
+  - Đổ 1 hoặc 6 mới được xuất quân. Đổ 6 được đổ tiếp.
+  - Không nhảy qua ngựa khác. Đến đúng ô ngựa đối thủ thì đá về chuồng.
+  - Phải dừng đúng cửa chuồng, rồi đổ số nào lên bậc đó (lên tiếp phải đổ số cao hơn).
+  - Thắng khi 4 ngựa đứng ở bậc 6, 5, 4, 3.
+
+CỜ VÂY 2v2
+  Người vào phòng lần lượt là Đen, Trắng, Đen, Trắng. Mỗi người đánh 2 quân rồi tới người kế.
+
+LƯU Ý
+  - 2v2, cá ngựa và đấu AI không tính điểm xếp hạng.
+  - Đấu AI: key lưu trên máy bạn, không gửi lên Firebase. Đừng đưa key cho người khác.
