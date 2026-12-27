@@ -6,7 +6,7 @@ const fresh = () => ({ elo: 1000, w: 0, l: 0, d: 0 });
 let db, auth, uid, users = {}, online = {}, rooms = {}, tab = "chess", gid = null, G = null, sel = null, listeners = [], offset = 0;
 const now = () => Date.now() + offset;
 const watch = (path, fn) => { const r = db.ref(path); r.on("value", s => fn(s.val()), fail); listeners.push(r); };
-const nameOf = id => id === "ai" ? "Máy AI" : users[id]?.name || "?";
+const nameOf = id => id === "ai" ? (G?.type === "chess" ? "AI Stockfish" : "AI cơ bản") : users[id]?.name || "?";
 const isXq = t => t === "xq" || t === "up";
 const NAMES = { chess: "Cờ Vua", xq: "Cờ Tướng", up: "Cờ Úp", go: "Cờ Vây", caro: "Cờ Caro", dam: "Cờ Đam", reversi: "Cờ Lật", four: "Cờ Thả 4 Cột", shogi: "Shogi", jungle: "Cờ Thú", ganh: "Cờ Gánh", gammon: "Backgammon", pentago: "Pentago", cocho: "Cờ Chó", cotoan: "Cờ Toán", tulenh: "Cờ Tư Lệnh" };
 const isMulti = t => t === "ngua" || t === "typhu" || t === "chess3" || t === "tamquoc";

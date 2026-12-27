@@ -59,11 +59,17 @@ function cchoPlay(s, m) {
 }
 function cchoDraw(box, s, myTurn, count) {
   const moves = myTurn ? cchoMoves(s) : [];
-  box.insertAdjacentHTML("beforeend", `<svg viewBox="-.5 -.5 3 3"><path d="${CCHO_LINES.map(l => "M" + l.map(i => (i % 3) + " " + (i / 3 | 0)).join("L")).join("")}"/><text x="-.22" y="1.07">chó</text></svg>`);
+  const flip = G.seats.indexOf(uid) === 1;
+  const path = CCHO_LINES.map(l => "M" + l.map(i => (i % 3) + " " + (i / 3 | 0)).join("L")).join("");
+  box.insertAdjacentHTML("beforeend", `<svg class="deco" viewBox="-.5 -.5 3 3"><rect class="frame" x="-.3" y="-.3" width="2.6" height="2.6" rx=".16"/>
+    <g ${flip ? 'transform="rotate(180 1 1)"' : ""}><path class="pond" d="M-.02 .2Q-.42 1 -.02 1.8Q.3 1 -.02 .2Z"/></g>
+    <path class="road" d="${path}"/>${[0, 2, 4, 6, 8].map(i => `<circle class="node" cx="${i % 3}" cy="${i / 3 | 0}" r=".23"/>`).join("")}
+    <path class="pondDog" transform="translate(${flip ? 1.9 : -.22} .78) scale(.00063)" d="${ART["sitting-dog"].match(/ d="([^"]+)"/)[1]}"/>
+    <text x="${flip ? 2.06 : -.06}" y="1.3">CHÓ</text></svg>`);
   viewOrder(9).forEach(i => {
     if (i % 2) return void div(box, "pt off");
     const q = s.board[i];
-    pickMove(box, s, moves, i, div(box, "pt", q ? `<span class="pc p${q.p}"></span>` : ""), myTurn, count);
+    pickMove(box, s, moves, i, div(box, "pt", q ? `<span class="pc p${q.p}">${gi("sitting-dog")}</span>` : ""), myTurn, count);
   });
 }
 Object.assign(EXTRA, {

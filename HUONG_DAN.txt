@@ -1,13 +1,8 @@
-CẬP NHẬT BẢN MỚI (làm đủ 2 bước)
-
-BƯỚC 1 - Firebase (BẮT BUỘC, nếu không phòng nhiều người và ván mới sẽ lỗi permission_denied)
-  Realtime Database > tab Rules > xóa hết > dán nội dung file rules.json > Publish.
-
-BƯỚC 2 - GitHub
-  Giải nén, mở thư mục co, nhấn Ctrl+A, rồi KÉO THẢ tất cả (cả thư mục) vào
-  https://github.com/botcaocaoq-wq/Chess/upload/main > Commit changes.
-  Phải kéo thả, KHÔNG dùng nút "choose your files" (nút đó không chọn được thư mục).
-  Đợi 2 phút rồi mở web, nhấn Ctrl+F5.
+CẬP NHẬT
+  1. Firebase > Realtime Database > Rules > dán file rules.json mới > Publish.
+     File rules.json chứa khóa quản trị: KHÔNG tải file này lên GitHub.
+  2. GitHub > Add file > Upload files > kéo thả các file/thư mục đã sửa > Commit changes.
+     Đợi 2 phút rồi mở web, nhấn Ctrl+F5.
 
 CẤU TRÚC
   index.html, settings.js (cấu hình Firebase), rules.json
@@ -21,8 +16,9 @@ CẤU TRÚC
   Cờ úp: quân úp đi theo vị trí đang đứng; đi xong mới lật; Sĩ, Tượng đã lật được qua sông.
 
 MỚI: rules/more-rules.js (caro, cờ lật, thả 4, cờ đam), rules/monopoly-rules.js (tỷ phú),
-  features/admin.js, chat.js, music.js (đổi bài hát ở MUSIC_BG, MUSIC_WIN), notify.js, catalog.js.
-  Quản trị viên: tên có chữ "ti". Đổi ở features/admin.js VÀ rules.json.
+  features/admin.js, chat.js, music.js (đổi bài: thay file audio/background.mp3), notify.js, catalog.js.
+  Quản trị viên: bấm nút "Quản trị" và nhập khóa (khóa được kiểm tra bởi Firebase Rules).
+  audio/  nhạc nền
 
 BẢN CHESS WORLD
   Luật từng loại cờ: luat.html (web: /luat.html). Cờ mới: rules/pentago-chocho, cotoan, tulenh, tamquoc, chess3.
@@ -41,5 +37,6 @@ CỜ VÂY 2v2
   Người vào phòng lần lượt là Đen, Trắng, Đen, Trắng. Mỗi người đánh 2 quân rồi tới người kế.
 
 LƯU Ý
-  - 2v2, cá ngựa và đấu AI không tính điểm xếp hạng.
-  - Đấu AI: key lưu trên máy bạn, không gửi lên Firebase. Đừng đưa key cho người khác.
+  - 2v2, cá ngựa và đấu máy không tính điểm xếp hạng.
+  - Đấu máy: cờ vua dùng chess-api.com (Stockfish); cờ khác dùng AI cơ bản viết sẵn.
+  - Hình trên bàn cờ: game-icons.net (CC BY 3.0).

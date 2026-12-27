@@ -1,18 +1,25 @@
-// ===== NHẠC (phát bằng trình phát YouTube) =====
-const MUSIC_BG = "MNb6hEKAS08", MUSIC_WIN = "kPdf02bVy68";
-let musicOn = false, winTimer = null;
-function player(id, loop) {
-  $("player").innerHTML = `<iframe width="220" height="200" title="nhạc" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1${loop ? `&loop=1&playlist=${id}` : ""}"></iframe>`;
-}
+// ===== NHẠC NỀN (file audio/background.mp3) =====
+const bgm = new Audio("audio/background.mp3");
+bgm.loop = true; bgm.volume = .5; bgm.preload = "none";
+let musicOn = true, duck = null;
+try { musicOn = localStorage.getItem("music") !== "off"; } catch { }
 function setMusic(on) {
-  musicOn = on; clearTimeout(winTimer);
-  if (on) player(MUSIC_BG, true); else $("player").innerHTML = "";
+  musicOn = on;
+  try { localStorage.setItem("music", on ? "on" : "off"); } catch { }
+  if (on) bgm.play().catch(() => { }); else bgm.pause();
   $("btnMusic").textContent = on ? "Tắt nhạc nền" : "Bật nhạc nền";
 }
+// thắng trận: hạ nhạc nền để nghe tiếng kèn chiến thắng
 function winMusic() {
   if (muted) return;
-  clearTimeout(winTimer); player(MUSIC_WIN);
-  winTimer = setTimeout(() => setMusic(musicOn), 20000);
+  clearTimeout(duck); bgm.volume = .08; play("fanfare");
+  duck = setTimeout(() => bgm.volume = .5, 3500);
 }
-$("btnMusic").onclick = () => setMusic(!musicOn);
-setMusic(false);
+// trình duyệt chỉ cho phát nhạc sau khi người dùng bấm vào trang
+function kick(e) {
+  if (e.target?.id === "btnMusic") return;
+  if (musicOn && bgm.paused) bgm.play().then(() => document.removeEventListener("click", kick, true)).catch(() => { });
+}
+document.addEventListener("click", kick, true);
+$("btnMusic").onclick = () => { if (musicOn && bgm.paused) setMusic(true); else setMusic(!musicOn); };
+$("btnMusic").textContent = musicOn ? "Tắt nhạc nền" : "Bật nhạc nền";

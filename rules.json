@@ -1,22 +1,10 @@
-{
-  "rules": {
-    "users": { ".read": "auth != null", "$uid": { ".write": "auth.uid === $uid" } },
-    "presence": { ".read": "auth != null", "$uid": { ".write": "auth.uid === $uid" } },
-    "invites": { "$to": { ".read": "auth.uid === $to", "$from": { ".write": "auth.uid === $to || auth.uid === $from" } } },
-    "rooms": {
-      ".read": "auth != null",
-      "$host": {
-        ".write": "auth.uid === $host || (auth != null && data.exists() && newData.exists()) || (auth != null && !newData.exists() && root.child('users/' + auth.uid + '/name').val().matches(/ti/i))",
-        "members": { "$m": { ".write": "auth.uid === $m" } }
-      }
-    },
-    "userGame": { "$uid": { ".read": "auth.uid === $uid", ".write": "auth != null" } },
-    "games": {
-      ".read": "auth != null && root.child('users/' + auth.uid + '/name').val().matches(/ti/i)",
-      "$gid": {
-        ".read": "auth != null",
-        ".write": "auth != null && (data.exists() ? data.child('who').child(auth.uid).exists() : newData.child('who').child(auth.uid).exists()) || (auth != null && data.exists() && root.child('users/' + auth.uid + '/name').val().matches(/ti/i))"
-      }
-    }
-  }
-}
+{"rules":{
+ "admins":{"$uid":{".read":"auth != null && auth.uid === $uid",".write":"auth != null && auth.uid === $uid && !root.child('banned/' + auth.uid).exists()",".validate":"newData.val() === 'botcaocao'"}},
+ "banned":{".read":"auth != null","$uid":{".write":"auth != null && root.child('admins/' + auth.uid).exists()"}},
+ "users":{".read":"auth != null","$uid":{".write":"auth != null && ((auth.uid === $uid && !root.child('banned/' + auth.uid).exists()) || (root.child('admins/' + auth.uid).exists() && !newData.exists()))"}},
+ "presence":{".read":"auth != null","$uid":{".write":"auth != null && ((auth.uid === $uid && !root.child('banned/' + auth.uid).exists()) || (root.child('admins/' + auth.uid).exists() && !newData.exists()))"}},
+ "invites":{"$to":{".read":"auth != null && auth.uid === $to",".write":"auth != null && root.child('admins/' + auth.uid).exists() && !newData.exists()","$from":{".write":"auth != null && (auth.uid === $to || auth.uid === $from) && !root.child('banned/' + auth.uid).exists()"}}},
+ "rooms":{".read":"auth != null","$host":{".write":"auth != null && !root.child('banned/' + auth.uid).exists() && (auth.uid === $host || (data.exists() && newData.exists()) || (!newData.exists() && root.child('admins/' + auth.uid).exists()))","members":{"$m":{".write":"auth != null && ((auth.uid === $m && !root.child('banned/' + auth.uid).exists()) || (!newData.exists() && root.child('admins/' + auth.uid).exists()))"}}}},
+ "userGame":{"$uid":{".read":"auth != null && auth.uid === $uid",".write":"auth != null && !root.child('banned/' + auth.uid).exists()"}},
+ "games":{".read":"auth != null && root.child('admins/' + auth.uid).exists()","$gid":{".read":"auth != null",".write":"auth != null && !root.child('banned/' + auth.uid).exists() && ((data.exists() ? data.child('who').child(auth.uid).exists() : newData.child('who').child(auth.uid).exists()) || (data.exists() && root.child('admins/' + auth.uid).exists()))"}}
+}}

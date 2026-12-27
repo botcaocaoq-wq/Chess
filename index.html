@@ -4,7 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chess World</title>
 <link rel="icon" href="images/logo.png">
-<link rel="stylesheet" href="styles/main.css?v=12">
+<link rel="stylesheet" href="styles/main.css?v=13">
+<link rel="stylesheet" href="styles/boards.css?v=13">
 </head>
 <body><main>
 <h2 class="brand"><img src="images/logo.png" alt="logo"> Chess World</h2>
@@ -21,8 +22,8 @@
 
 <div id="lobby" hidden>
 <div class="card row"><span id="me" class="row" style="flex:1"></span>
-<button id="btnAvatar">Đổi ảnh đại diện</button><button id="btnAdmin" hidden>Quản trị</button><button id="btnNotify"></button><button id="btnExport">Xuất dữ liệu</button><button id="btnOut">Đăng xuất</button></div>
-<div class="card row"><button class="go" id="btnRoom">Tạo phòng nhiều người</button><button id="btnAI">Đấu với máy AI</button></div>
+<button id="btnAvatar">Đổi ảnh đại diện</button><button id="btnAdmin">Quản trị</button><button id="btnNotify"></button><button id="btnExport">Xuất dữ liệu</button><button id="btnOut">Đăng xuất</button></div>
+<div class="card row"><button class="go" id="btnRoom">Tạo phòng nhiều người</button><button id="btnAI">Đấu với máy</button></div>
 <div class="card"><b>Phòng đang chờ</b><div id="rooms"></div></div>
 <div class="card"><b>Trò chơi</b> <input id="gameSearch" placeholder="Tìm trò chơi..."><div id="gameList" class="row" style="margin-top:8px"></div></div>
 <div class="card row">Xếp hạng: <select id="rankSel"></select></div>
@@ -45,61 +46,62 @@
 <div class="row card"><span style="flex:1"></span><button id="btnSound"></button></div>
 <div class="card"><b>Chat</b><div id="chatLog"></div><form id="chatForm" class="row"><input id="chatInput" maxlength="120" placeholder="Nhắn tin..." autocomplete="off" style="flex:1"><button>Gửi</button></form></div>
 </div>
-<div class="card music"><button id="btnMusic"></button><div id="player"></div></div>
+<div class="card music"><button id="btnMusic"></button></div>
 <dialog id="dlg"><div id="dlgBody"></div><div class="row" id="dlgBtns"></div></dialog>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="settings.js?v=12"></script>
-<script src="core/utils.js?v=12"></script>
-<script src="features/audio.js?v=12"></script>
-<script src="features/music.js?v=12"></script>
-<script src="features/notify.js?v=12"></script>
-<script src="boards/pieces.js?v=12"></script>
-<script src="rules/go-rules.js?v=12"></script>
-<script src="rules/chess-rules.js?v=12"></script>
-<script src="rules/xiangqi-rules.js?v=12"></script>
-<script src="rules/ludo-rules.js?v=12"></script>
-<script src="rules/monopoly-rules.js?v=12"></script>
-<script src="rules/more-rules.js?v=12"></script>
-<script src="rules/gammon-rules.js?v=12"></script>
-<script src="rules/ganh-rules.js?v=12"></script>
-<script src="rules/jungle-rules.js?v=12"></script>
-<script src="rules/shogi-rules.js?v=12"></script>
-<script src="rules/chess3-rules.js?v=12"></script>
-<script src="rules/pentago-chocho-rules.js?v=12"></script>
-<script src="rules/cotoan-rules.js?v=12"></script>
-<script src="rules/tulenh-rules.js?v=12"></script>
-<script src="rules/tamquoc-rules.js?v=12"></script>
-<script src="features/clock.js?v=12"></script>
-<script src="core/account.js?v=12"></script>
-<script src="features/profile.js?v=12"></script>
-<script src="features/crown.js?v=12"></script>
-<script src="core/lobby.js?v=12"></script>
-<script src="features/invite.js?v=12"></script>
-<script src="features/rooms.js?v=12"></script>
-<script src="features/catalog.js?v=12"></script>
-<script src="features/admin.js?v=12"></script>
-<script src="match/open.js?v=12"></script>
-<script src="match/moves.js?v=12"></script>
-<script src="match/replay.js?v=12"></script>
-<script src="match/timer.js?v=12"></script>
-<script src="match/rating.js?v=12"></script>
-<script src="match/render.js?v=12"></script>
-<script src="match/sounds.js?v=12"></script>
-<script src="boards/chess-board.js?v=12"></script>
-<script src="boards/xiangqi-board.js?v=12"></script>
-<script src="boards/go-board.js?v=12"></script>
-<script src="boards/ludo-board.js?v=12"></script>
-<script src="boards/monopoly-board.js?v=12"></script>
-<script src="boards/more-board.js?v=12"></script>
-<script src="boards/new-boards.js?v=12"></script>
-<script src="features/chat.js?v=12"></script>
-<script src="features/bot.js?v=12"></script>
-<script src="features/autoplay.js?v=12"></script>
-<script src="features/tutorial.js?v=12"></script>
-<script src="core/start.js?v=12"></script>
+<script src="settings.js?v=13"></script>
+<script src="core/utils.js?v=13"></script>
+<script src="features/audio.js?v=13"></script>
+<script src="features/music.js?v=13"></script>
+<script src="features/notify.js?v=13"></script>
+<script src="boards/pieces.js?v=13"></script>
+<script src="boards/art.js?v=13"></script>
+<script src="rules/go-rules.js?v=13"></script>
+<script src="rules/chess-rules.js?v=13"></script>
+<script src="rules/xiangqi-rules.js?v=13"></script>
+<script src="rules/ludo-rules.js?v=13"></script>
+<script src="rules/monopoly-rules.js?v=13"></script>
+<script src="rules/more-rules.js?v=13"></script>
+<script src="rules/gammon-rules.js?v=13"></script>
+<script src="rules/ganh-rules.js?v=13"></script>
+<script src="rules/jungle-rules.js?v=13"></script>
+<script src="rules/shogi-rules.js?v=13"></script>
+<script src="rules/chess3-rules.js?v=13"></script>
+<script src="rules/pentago-chocho-rules.js?v=13"></script>
+<script src="rules/cotoan-rules.js?v=13"></script>
+<script src="rules/tulenh-rules.js?v=13"></script>
+<script src="rules/tamquoc-rules.js?v=13"></script>
+<script src="features/clock.js?v=13"></script>
+<script src="core/account.js?v=13"></script>
+<script src="features/profile.js?v=13"></script>
+<script src="features/crown.js?v=13"></script>
+<script src="core/lobby.js?v=13"></script>
+<script src="features/invite.js?v=13"></script>
+<script src="features/rooms.js?v=13"></script>
+<script src="features/catalog.js?v=13"></script>
+<script src="features/admin.js?v=13"></script>
+<script src="match/open.js?v=13"></script>
+<script src="match/moves.js?v=13"></script>
+<script src="match/replay.js?v=13"></script>
+<script src="match/timer.js?v=13"></script>
+<script src="match/rating.js?v=13"></script>
+<script src="match/render.js?v=13"></script>
+<script src="match/sounds.js?v=13"></script>
+<script src="boards/chess-board.js?v=13"></script>
+<script src="boards/xiangqi-board.js?v=13"></script>
+<script src="boards/go-board.js?v=13"></script>
+<script src="boards/ludo-board.js?v=13"></script>
+<script src="boards/monopoly-board.js?v=13"></script>
+<script src="boards/more-board.js?v=13"></script>
+<script src="boards/new-boards.js?v=13"></script>
+<script src="features/chat.js?v=13"></script>
+<script src="features/bot.js?v=13"></script>
+<script src="features/autoplay.js?v=13"></script>
+<script src="features/tutorial.js?v=13"></script>
+<script src="core/start.js?v=13"></script>
 </body>
 </html>

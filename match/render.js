@@ -50,7 +50,7 @@ function drawGame() {
   }
   autoButton(act); tutorialButton(box, type);
   $("tuong").parentElement.hidden = !isXq(type); $("chess").parentElement.hidden = type !== "chess"; $("goban").parentElement.hidden = !isGo; $("extra").parentElement.hidden = !EXTRA[type]; $("monopoly").parentElement.hidden = type !== "typhu"; $("ngua").parentElement.hidden = type !== "ngua";
-  $("dice").textContent = type === "ngua" && count ? "⚀⚁⚂⚃⚄⚅"[+((G.moves || []).filter(m => m[0] === "r").pop() || "r1")[1] - 1] : "";
+  $("dice").innerHTML = type === "ngua" && (G.moves || []).some(m => m[0] === "r") ? die(+G.moves.filter(m => m[0] === "r").pop()[1]) : "";
   if (type === "chess") drawChess(st, myTurn, me !== 1, count);
   else if (isXq(type)) drawXq(st, myTurn, me === 1, count);
   else if (isGo) drawGo(st, score, myTurn && !scoring, scoring && !G.result, count);

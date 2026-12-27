@@ -1,0 +1,98 @@
+/* ===== GIAO DIỆN BÀN CỜ (đè lên main.css) ===== */
+.gi{fill:currentColor;display:block;pointer-events:none}
+.die{width:56px;height:56px;margin:0 4px;filter:drop-shadow(0 3px 4px #0008)}
+
+/* cờ lật: khung gỗ, nỉ xanh, quân hai mặt */
+#extra.reversi{border:14px solid #5b3315;border-radius:14px;gap:2px;background:#072b16;box-shadow:0 0 0 3px #c79a55,0 12px 28px #000b,inset 0 0 12px #000}
+#extra.reversi>div:not(.info){background:radial-gradient(circle at 50% 40%,#2a9a53,#17753b);position:relative}
+#extra.reversi .pc{width:80%;height:80%}
+#extra.reversi .p0{background:radial-gradient(circle at 34% 28%,#8b8b8b,#1d1d1d 45%,#000);box-shadow:0 3px 0 #d8d4c8,0 5px 6px #000a}
+#extra.reversi .p1{background:radial-gradient(circle at 34% 28%,#fff,#eeeae0 55%,#bdb7a8);box-shadow:0 3px 0 #222,0 5px 6px #000a}
+#extra.reversi>div.hint{box-shadow:none}#extra.reversi>div.hint::after{content:"";width:28%;height:28%;border-radius:50%;background:#ffe45c99;box-shadow:0 0 6px #ffe45c}
+#extra.reversi>div.last{box-shadow:inset 0 0 0 3px #ffd400}
+#extra>div.info.score{display:flex;gap:6px;justify-content:center;align-items:center;font-size:17px;background:#2c1a0c;cursor:default}
+.score .dot{width:18px;height:18px;border-radius:50%;display:inline-block}.score .dot.p0{background:#000;border:1px solid #888}.score .dot.p1{background:#fff}.score .gap{width:28px}
+
+/* thả 4 cột: khung nhựa xanh bóng */
+#extra.four{border:12px solid #1747b8;border-bottom-width:22px;border-radius:18px;background:linear-gradient(160deg,#3b7cf5,#1a4cc4 55%,#12378f);box-shadow:0 0 0 3px #7aa8ff,0 14px 28px #000b}
+#extra.four>div{background:transparent!important}
+#extra.four>div::before{inset:7%;background:#0a1845;box-shadow:inset 0 5px 8px #000c,0 1px 0 2px #6b9bff66}
+#extra.four .pc{width:84%;height:84%}
+#extra.four .p0{background:radial-gradient(circle at 34% 28%,#ffb3a8,#ef2f2f 45%,#8f0b10);box-shadow:inset 0 0 0 5px #0002,inset 0 0 0 7px #ffffff30}
+#extra.four .p1{background:radial-gradient(circle at 34% 28%,#fffbd0,#ffd21f 45%,#b77c00);box-shadow:inset 0 0 0 5px #0001,inset 0 0 0 7px #ffffff45}
+#extra.four>div.last{box-shadow:none}#extra.four>div.last .pc{box-shadow:0 0 0 3px #fff,0 0 12px #fff}
+
+/* cờ thú: rừng cỏ, sông, bẫy, hang */
+#extra.jungle{border:12px solid #5a3a18;border-radius:14px;gap:2px;background:#2f4a1a;box-shadow:0 0 0 3px #b98d4a,0 12px 28px #000b}
+#extra.jungle>.jg{position:relative;background:radial-gradient(circle at 20% 25%,#b5dc78 0 8%,transparent 9%),radial-gradient(circle at 75% 70%,#7fae47 0 10%,transparent 11%),linear-gradient(145deg,#a3cd66,#86b54c)!important}
+#extra.jungle>.water{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M0 10q5-6 10 0t10 0 10 0 10 0M0 24q5-6 10 0t10 0 10 0 10 0M0 38q5-6 10 0t10 0 10 0 10 0' fill='none' stroke='%23bfe6ff' stroke-width='2' opacity='.7'/%3E%3C/svg%3E") center/100% 100%,linear-gradient(#4fa8e0,#2a78bd)!important}
+#extra.jungle>.trap{background:radial-gradient(circle,#f0d58a,#b8903c)!important}
+#extra.jungle>.den{background:radial-gradient(circle,#a9712f,#4f2d10)!important}
+.jungle .mark{width:72%;height:72%;color:#4a2b0c;opacity:.75}.jungle .den .mark{color:#1d0f04;opacity:.9}
+.jungle .beast{position:relative;width:92%;height:92%;background:radial-gradient(circle at 35% 30%,#fffdf2,#f0d9a2);border:4px solid;box-shadow:0 4px 0 #0005,0 5px 8px #0007}
+.jungle .beast .gi{width:62%;height:62%}.jungle .beast small{font:bold min(2vw,11px)/1 system-ui;color:#2d1c0a}
+.jungle .beast b{position:absolute;right:-5px;top:-5px;width:42%;max-width:20px;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font:bold min(2.6vw,12px) system-ui;color:#fff;border:1px solid #fff}
+.jungle .beast.p0 b{background:#b3161c}.jungle .beast.p1 b{background:#14479e}
+
+/* shogi: bàn gỗ kẻ ô, quân ngũ giác hai chữ */
+#extra.shogi{gap:0;background:url(../images/go.jpg) center/cover;border:14px solid #7c4f22;border-radius:6px;box-shadow:0 0 0 3px #d5a75e,0 12px 28px #000b}
+#extra.shogi>.cell9{position:relative;background:#f6d58a33!important;border:1px solid #3b220d}
+#extra.shogi>.cell9.star::after{content:"";position:absolute;right:-5px;bottom:-5px;width:9px;height:9px;border-radius:50%;background:#2a1606;z-index:1}
+#extra.shogi>.hand{background:#4a2c12!important;color:#f7e3b8;margin:0}
+.shogi .cell9 .sg,.shogi .hand .sg{flex-direction:column;gap:0;width:86%;height:94%;padding-top:10%;background:linear-gradient(165deg,#fff0c4,#f0cc82 55%,#c4913f);font:bold min(2.9vw,17px)/1.02 'Yu Mincho','KaiTi','Noto Serif CJK JP',serif}
+.shogi .sg i{font-style:normal;display:block}.shogi .hand .sg{width:40px;height:48px;font-size:14px;position:relative}.shogi .hand .sg sub{position:absolute;right:2px;bottom:1px;font:bold 11px system-ui}
+#extra.shogi>.cell9.hint{box-shadow:inset 0 0 0 3px #ffd400,inset 0 0 12px #ffd400}#extra.shogi>.cell9.sel{box-shadow:inset 0 0 0 4px #1fc47a}#extra.shogi>.cell9.last{box-shadow:inset 0 0 0 3px #19a7ff}
+
+/* cờ chó */
+#extra.cocho{background:none;border:0;box-shadow:none}
+.cocho svg.deco{filter:drop-shadow(0 10px 14px #000a);overflow:visible}
+.cocho svg.deco rect.frame{fill:url(../images/go.jpg) #d9ad66;stroke:#6d4423;stroke-width:.1}
+.cocho svg.deco path.road{stroke:#5a3413;stroke-width:.07;stroke-linecap:round;fill:none}
+.cocho svg.deco path.pond{stroke:#2f7fc4;stroke-width:.03;fill:#6cc0ee}
+.cocho svg.deco circle.node{fill:#f8e2ae;stroke:#5a3413;stroke-width:.04}
+.cocho svg.deco path.pondDog{fill:#0d3352;stroke:none}
+.cocho svg.deco text{font:bold .11px system-ui;fill:#0d3352;text-anchor:middle}
+.cocho .pt{z-index:1}.cocho .pc{width:46%;height:46%;border:3px solid #f8e2ae;box-shadow:0 5px 0 #0006,0 6px 10px #0008}.cocho .pc .gi{width:72%;height:72%;fill:#fff}
+#extra.cocho>.pt.sel,#extra.cocho>.pt.hint,#extra.cocho>.pt.last{box-shadow:none}
+#extra.cocho>.pt.sel .pc{outline:4px solid #1fc47a}#extra.cocho>.pt.hint::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#ffd400;box-shadow:0 0 10px #ffd400}#extra.cocho>.pt.last .pc{border-color:#19a7ff}
+
+/* cờ cá ngựa */
+#ngua{background:url(../images/go.jpg) center/cover;border:14px solid #6d4423;border-radius:14px;box-shadow:0 0 0 3px #e0b265,0 12px 28px #000b}
+#ngua .home{scale:.95;border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--c),#fff 22%),var(--c) 55%,color-mix(in srgb,var(--c),#000 28%));box-shadow:0 5px 10px #0008,inset 0 0 0 3px #fff8}
+#ngua .yard{position:absolute;inset:9% 9% 17%;border-radius:14px;background:#fff8e8;box-shadow:inset 0 3px 8px #0005;display:flex;align-items:center;justify-content:center;color:var(--c)}
+#ngua .yard .gi{width:62%;height:62%;opacity:.16}
+#ngua .home span{bottom:2%;font-size:min(2.8vw,15px)}
+#ngua .slot{border-radius:50%;border:2px dashed var(--c);background:#fff6;box-sizing:border-box;pointer-events:none}
+#ngua .cell{scale:.94;border-radius:22%;background:linear-gradient(145deg,#fffdf4,#ecdcb4);box-shadow:0 2px 0 #7a5a30,0 3px 5px #0006}
+#ngua .cell.gate{background:radial-gradient(circle,#fff 0 30%,color-mix(in srgb,var(--c),#fff 40%) 70%);box-shadow:0 0 0 2px var(--c),0 3px 5px #0006}
+#ngua .cell.start{background:var(--c)}#ngua .cell.start svg{width:70%;height:70%;fill:#fff;filter:drop-shadow(0 1px 1px #000a)}
+#ngua .cell.ladder{background:linear-gradient(145deg,color-mix(in srgb,var(--c),#fff 30%),var(--c));box-shadow:0 2px 0 color-mix(in srgb,var(--c),#000 45%),0 3px 5px #0006;font-size:min(2.8vw,17px)}
+#ngua .cup{scale:1.35;color:#7a4a05;background:radial-gradient(circle at 35% 30%,#fff7c9,#f2bd2e 60%,#b5790a);box-shadow:0 0 0 3px #fff8,0 4px 10px #0009;z-index:1}#ngua .cup .gi{width:66%;height:66%}
+
+/* cờ tỷ phú */
+.board.wide{border-color:#14532d;border-radius:12px;box-shadow:0 0 0 3px #e0b265,0 12px 28px #000b}
+#monopoly{background:#1d3b2a;gap:2px}
+.tile{background:linear-gradient(#fffdf5,#f6ecd2);border-radius:3px;justify-content:flex-start;font-family:system-ui}
+.tile .gi{width:52%;height:auto;max-height:46%;margin:6% auto 2%;color:#3d2b16;flex:none}
+.tile i{height:24%;display:flex;justify-content:center;align-items:center;gap:1px;box-shadow:inset 0 -2px 3px #0004}
+.tile i .gi{width:auto;height:92%;max-height:none;margin:0;color:#fff;filter:drop-shadow(0 1px 1px #000)}
+.tile b{padding:2px 1px;line-height:1.1}
+.tile.t-chance .gi{color:#d9531e}.tile.t-chest .gi{color:#1f63c4}.tile.t-station .gi{color:#222}.tile.t-util .gi{color:#c99400}.tile.t-tax .gi{color:#5b6b2a}
+.tile.corner{justify-content:center;background:radial-gradient(circle,#fff8e0,#f0d99c)}.tile.corner .gi{width:60%;max-height:62%;margin:0 auto}
+.tile.t-go .gi{color:#c0261f}.tile.t-gojail .gi{color:#1f3f7a}.tile.t-park .gi{color:#c0261f}
+.middle{position:relative;background:repeating-linear-gradient(45deg,#cfe8cf 0 14px,#d9eeda 14px 28px)}
+.middle>*{position:relative}.middle>.gi.city{position:absolute;width:74%;height:auto;left:13%;top:13%;color:#14532d;opacity:.11}
+.middle h3{border:3px solid #ffe08a;box-shadow:0 4px 8px #0007;letter-spacing:2px;rotate:-4deg}.middle .dice{min-height:1em}.middle .die{width:min(8vw,46px);height:min(8vw,46px)}
+
+/* cờ tướng */
+.board.xq{border:0;border-radius:10px;box-shadow:0 14px 30px #000c}#tuong{border-radius:10px}
+
+/* tam quốc */
+.tamquoc polygon.water{fill:#8fc7e6;opacity:.75}
+.tamquoc polygon.land{stroke:#6d4423;stroke-width:.06;fill:url(#tqWood)}
+.tamquoc polygon.land.k0{fill:#f2c4a6}.tamquoc polygon.land.k1{fill:#c3d4ee}.tamquoc polygon.land.k2{fill:#cbdcae}
+.tamquoc polygon.palace{fill:#ffffff66;stroke:#8a5a1e;stroke-width:.09}
+.tamquoc text.realm{font-size:1.1px;opacity:.22;font-weight:900;pointer-events:none}.tamquoc text.realm.k0{fill:#a40d0d}.tamquoc text.realm.k1{fill:#10408f}.tamquoc text.realm.k2{fill:#1d3d0a}
+.tamquoc line{stroke:#4a2f14;stroke-width:.04}
+.tamquoc .side{fill:#7b4a1c}.tamquoc .man{fill:url(#tqDisc);stroke-width:.06}.tamquoc .ring{fill:none;stroke-width:.025}.tamquoc .ring.r0{stroke:#b3161c}.tamquoc .ring.r1{stroke:#14479e}.tamquoc .ring.r2{stroke:#111}
+.tamquoc text{font-size:.46px}

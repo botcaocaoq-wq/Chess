@@ -13,6 +13,7 @@ function stop() {
 }
 function start(u) {
   stop(); uid = u.uid; announced = false; lastRooms = new Set(); $("login").hidden = true; $("lobby").hidden = false; $("pass").value = "";
+  watchAccount();
   watch(".info/serverTimeOffset", v => offset = v || 0);
   watch("users", v => { users = Object.fromEntries(Object.entries(v || {}).filter(([, u]) => u.name && u.chess && u.go)); announce(); drawLobby(); drawRooms(); settle(); });
   watch(".info/connected", c => { if (c) { announced = false; announce(); } });
@@ -26,7 +27,6 @@ $("rankSel").onchange = () => { tab = $("rankSel").value; drawLobby(); };
 const rating = id => users[id]?.[tab] || fresh();
 function drawLobby() {
   const me = users[uid]; if (!me) return;
-  $("btnAdmin").hidden = !isAdmin();
   $("me").innerHTML = avatar(uid, 46) + badge(rating(uid).elo) + `<b>${esc(me.name)}</b> ${rating(uid).elo} điểm · ${rating(uid).w} thắng, ${rating(uid).l} thua, ${rating(uid).d} hòa · chuỗi thắng ${streakOf(uid)}`;
   const others = Object.entries(online).filter(([id]) => id !== uid && users[id]);
   $("online").innerHTML = others.map(([id, p]) => `<div class="item player" data-id="${esc(id)}">${avatar(id)}${badge(rating(id).elo)}<span class="g">${esc(users[id].name)}</span><small>${p.busy ? "đang chơi" : "rảnh"}</small></div>`).join("") || "<p>Chưa có ai khác online.</p>";

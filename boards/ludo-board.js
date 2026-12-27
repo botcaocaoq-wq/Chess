@@ -20,15 +20,19 @@ function drawNgua(s, myTurn, count) {
   };
   for (let c = 0; c < 4; c++) {
     const [hx, hy] = NGUA_HOME[c], p = s.colors.indexOf(c);
-    put("home", hx, hy, 6, `--c:${NGUA_COLORS[c]}`, `<span>${p >= 0 ? esc(nameOf(G.seats[p])) : NGUA_NAMES[c]}</span>`);
+    put("home", hx, hy, 6, `--c:${NGUA_COLORS[c]}`, `<div class="yard">${gi("horse-head")}</div><span>${p >= 0 ? esc(nameOf(G.seats[p])) : NGUA_NAMES[c]}</span>`);
+    for (let h = 0; h < 4; h++) put("slot", hx + 1.5 + (h % 2) * 2, hy + 1.2 + (h >> 1) * 2, 1, `--c:${NGUA_COLORS[c]}`);
     for (let k = 1; k <= 6; k++) { const [x, y] = nguaLadder(c, k); put("cell ladder", x, y, 1, `--c:${NGUA_COLORS[c]}`, k); }
   }
   NGUA_PATH.forEach(([x, y], i) => {
     const start = [0, 1, 2, 3].find(c => nguaStart(c) === i), gate = [0, 1, 2, 3].find(c => c * 13 === i);
     const c = start ?? gate;
-    put("cell", x, y, 1, c === undefined ? "" : `--c:${NGUA_COLORS[c]}`, start !== undefined ? "➤" : "");
+    // ô xuất quân có mũi tên chỉ hướng đi
+    const [nx, ny] = NGUA_PATH[(i + 1) % NGUA_PATH.length];
+    put("cell" + (start !== undefined ? " start" : gate !== undefined ? " gate" : ""), x, y, 1, c === undefined ? "" : `--c:${NGUA_COLORS[c]}`,
+      start !== undefined ? `<svg viewBox="0 0 20 20" style="rotate:${Math.atan2(ny - y, nx - x) * 180 / Math.PI}deg"><path d="M3 7h7V2l8 8-8 8v-5H3z"/></svg>` : "");
   });
-  put("cup", 7, 7, 1, "", "ĐÍCH");
+  put("cup", 7, 7, 1, "", gi("trophy-cup"));
   const movable = myTurn && s.die ? nguaMoves(s) : [];
   s.colors.forEach((color, p) => {
     if (s.out[p]) return;

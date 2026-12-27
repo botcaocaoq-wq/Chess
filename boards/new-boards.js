@@ -1,5 +1,7 @@
 // ===== BÀN SHOGI, CỜ THÚ, CỜ GÁNH, BACKGAMMON =====
-const SG_CHAR = { K: ["王", "玉"], R: ["飛", "龍"], B: ["角", "馬"], G: ["金"], S: ["銀", "全"], N: ["桂", "圭"], L: ["香", "杏"], P: ["歩", "と"] };
+const SG_CHAR = { K: ["王将", "玉将"], R: ["飛車", "龍王"], B: ["角行", "龍馬"], G: ["金将"], S: ["銀将", "成銀"], N: ["桂馬", "成桂"], L: ["香車", "成香"], P: ["歩兵", "と金"] };
+const sgText = t => [...t].map(c => `<i>${c}</i>`).join("");
+const JG_ART = ["", "mouse", "cat", "labrador-head", "wolf-head", "feline", "tiger-head", "lion", "elephant-head"];
 const div = (box, cls, html = "", click) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; if (click) d.onclick = click; box.append(d); return d; };
 // người đi sau nhìn bàn cờ lật ngược lại
 const viewOrder = n => { const a = [...Array(n).keys()]; return G.seats.indexOf(uid) === 1 ? a.reverse() : a; };
@@ -12,12 +14,12 @@ function sgDraw(box, s, myTurn, count) {
   const hand = p => {
     const row = div(box, "hand", `<small>Quân bắt được (${p === me ? "bạn" : "đối thủ"}):</small>`);
     Object.entries(s.hands[p]).filter(([, n]) => n).forEach(([t, n]) => {
-      div(row, "sg" + (p === me && sel === t ? " sel" : ""), `${SG_CHAR[t][0]}<sub>${n}</sub>`, () => { if (myTurn && p === s.turn) { sel = sel === t ? null : t; redraw(); } });
+      div(row, "sg" + (p === me && sel === t ? " sel" : ""), `${sgText(SG_CHAR[t][0])}<sub>${n}</sub>`, () => { if (myTurn && p === s.turn) { sel = sel === t ? null : t; redraw(); } });
     });
   };
   hand(1 - me);
-  viewOrder(81).forEach(i => {
-    const q = s.board[i], c = div(box, "cell9", q ? `<span class="sg${q.p !== me ? " opp" : ""}${q.pro ? " pro" : ""}">${q.t === "K" ? SG_CHAR.K[q.p] : SG_CHAR[q.t][q.pro ? 1 : 0]}</span>` : "", () => {
+  viewOrder(81).forEach((i, v) => {
+    const q = s.board[i], c = div(box, "cell9", q ? `<span class="sg${q.p !== me ? " opp" : ""}${q.pro ? " pro" : ""}">${sgText(q.t === "K" ? SG_CHAR.K[q.p] : SG_CHAR[q.t][q.pro ? 1 : 0])}</span>` : "", () => {
       if (!myTurn) return;
       const here = targets.filter(m => parseInt(m.split(/[-*]/)[1], 10) === i);
       if (here.length === 2) return modal("<p>Phong cấp quân này?</p>", [["Phong cấp", () => push(here.find(m => m.endsWith("+")), count)], ["Giữ nguyên", () => push(here.find(m => !m.endsWith("+")), count)]]);
@@ -25,6 +27,7 @@ function sgDraw(box, s, myTurn, count) {
       sel = q && q.p === s.turn ? i : null; redraw();
     });
     c.dataset.i = i;
+    if ([2, 5].includes(v % 9) && [2, 5].includes(v / 9 | 0)) c.classList.add("star");
     if (i === s.last) c.classList.add("last");
     if (i === sel) c.classList.add("sel");
     if (targets.some(m => parseInt(m.split(/[-*]/)[1], 10) === i)) c.classList.add("hint");
@@ -50,7 +53,7 @@ function jgDraw(box, s, myTurn, count) {
   viewOrder(63).forEach(i => {
     const q = s.board[i], x = i % 7, y = (i / 7) | 0, trap = JG_TRAP.flat().includes(i), den = JG_DEN.includes(i);
     const c = div(box, "jg" + (jgWater(x, y) ? " water" : "") + (trap ? " trap" : "") + (den ? " den" : ""),
-      q ? `<span class="beast p${q.p}">${JG_ICON[q.r]}<small>${JG_NAME[q.r]} ${q.r}</small></span>` : den ? "穴" : trap ? "阱" : "");
+      q ? `<span class="beast p${q.p}">${gi(JG_ART[q.r])}<small>${JG_NAME[q.r]}</small><b>${q.r}</b></span>` : den ? gi("cave-entrance", "mark") : trap ? gi("wolf-trap", "mark") : "");
     pickMove(box, s, moves, i, c, myTurn, count);
   });
 }

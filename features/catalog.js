@@ -10,8 +10,8 @@ function drawCatalog() {
 function pickGame(type) {
   if (MULTI.includes(type)) return newRoom(type);
   const others = Object.keys(online).filter(id => id !== uid && users[id] && !online[id].busy);
-  modal(`<p><b>${CATALOG.find(c => c[0] === type)[1]}</b></p><p>${others.length ? "Bấm tên để mời:" : "Chưa có ai rảnh. Bạn có thể đấu với máy AI."}</p><div class="row" id="pickList"></div>`,
-    [["Đấu máy AI", () => openAI(type)], ["Đóng"]]);
+  modal(`<p><b>${CATALOG.find(c => c[0] === type)[1]}</b></p><p>${others.length ? "Bấm tên để mời:" : "Chưa có ai rảnh. Bạn có thể đấu với máy."}</p><div class="row" id="pickList"></div>`,
+    [["Đấu với máy", () => openAI(type)], ["Đóng"]]);
   others.forEach(id => addButton($("pickList"), users[id].name, () => askInvite(id, type)));
 }
 $("gameSearch").oninput = drawCatalog;

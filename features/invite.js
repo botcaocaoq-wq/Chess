@@ -18,7 +18,7 @@ function choose(to) {
 function showInvite(v) {
   if (!v || inGame()) return;
   const [from, inv] = Object.entries(v)[0];
-  if (!users[from]) return setTimeout(() => uid && showInvite(v), 500);
+  if (!users[from]) return users[uid] ? db.ref(`invites/${uid}/${from}`).remove() : setTimeout(() => uid && showInvite(v), 500);
   const ref = db.ref(`invites/${uid}/${from}`);
   if (!online[from] && now() - inv.ts > 60000) return ref.remove();
   play("notify"); notify(nameOf(from) + " mời bạn chơi " + modeName(inv));

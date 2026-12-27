@@ -23,4 +23,9 @@ function drawExtra(s, myTurn, count) {
     };
     box.append(d);
   });
+  if (G.type === "reversi") {
+    const n = p => s.board.filter(q => q?.p === p).length;
+    box.style.aspectRatio = "";
+    box.insertAdjacentHTML("beforeend", `<div class="info score"><span class="dot p0"></span> Đen <b>${n(0)}</b><span class="gap"></span><span class="dot p1"></span> Trắng <b>${n(1)}</b></div>`);
+  }
 }

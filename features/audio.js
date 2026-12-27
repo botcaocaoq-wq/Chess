@@ -16,6 +16,7 @@ const SOUNDS = {
   notify: () => { tone(660, 0, .15); tone(990, .15, .25); },
   emoji: () => tone(500, 0, .18, "sine", .3, 1100),
   win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .13, .25, "triangle", .3)),
+  fanfare: () => [523, 523, 523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, .5 + i * .16, i === 7 ? .9 : .18, "triangle", .35)),
   lose: () => [392, 330, 262, 196].forEach((f, i) => tone(f, i * .16, .3, "triangle", .3))
 };
 function play(name) { if (!muted && actx) SOUNDS[name](); }

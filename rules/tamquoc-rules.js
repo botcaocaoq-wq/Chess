@@ -106,7 +106,19 @@ function tqDraw(box, s, myTurn, count) {
     }
     for (const f of [3, 5]) lines += line(at(k, 0, f), at(k, 1, 4)) + line(at(k, 1, 4), at(k, 2, 8 - f));
   }
-  box.innerHTML = `<svg viewBox="-9 -7.9 18 15.8"><defs><pattern id="tqWood" patternUnits="userSpaceOnUse" x="-9" y="-9" width="18" height="18"><image href="images/go.jpg" width="18" height="18" preserveAspectRatio="xMidYMid slice"/></pattern></defs><polygon class="rim" points="${hexOutline(1.09)}"/><text class="river" y=".25">楚河漢界</text>${lines}${s.board.map((q, i) => `<g transform="translate(${xy(i)})"><circle class="spot" r=".42"/>${q ? `<circle class="man p${q.p}" r=".4"/><text class="t${q.p}" y=".18">${XQ_TQ[q.p][q.t]}</text>` : ""}</g>`).join("")}</svg>`;
+  // lãnh thổ ba nước, cung tướng và dòng sông ở giữa
+  const poly = (cls, pts) => `<polygon class="${cls}" points="${pts.map(p => p.join()).join(" ")}"/>`;
+  let land = "";
+  for (let k = 0; k < 3; k++) {
+    land += poly("land k" + k, [at(k, 0, 0), at(k, 0, 4), at(k, 0, 8), at(k, 4, 8), at(k, 4, 4), at(k, 4, 0)]);
+    land += poly("palace", [at(k, 0, 3), at(k, 0, 5), at(k, 2, 5), at(k, 2, 4), at(k, 2, 3)]);
+    const [x, y] = at(k, 1.5, 1.5), [x2, y2] = at(k, 1.5, 6.5);
+    land += `<text class="realm k${k}" x="${x}" y="${y + .35}">${XQ_TQ[k].G}</text><text class="realm k${k}" x="${x2}" y="${y2 + .35}">${XQ_TQ[k].G}</text>`;
+  }
+  const river = `<polygon class="water" points="${[0, 1, 2].flatMap(k => [at(k, 4, 0), at(k, 4, 4), at(k, 4, 8)].map(p => p.join())).join(" ")}"/>`;
+  box.innerHTML = `<svg viewBox="-9 -7.9 18 15.8"><defs><pattern id="tqWood" patternUnits="userSpaceOnUse" x="-9" y="-9" width="18" height="18"><image href="images/go.jpg" width="18" height="18" preserveAspectRatio="xMidYMid slice"/></pattern>
+    <radialGradient id="tqDisc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffbea"/><stop offset=".7" stop-color="#f1d599"/><stop offset="1" stop-color="#b8863f"/></radialGradient></defs>
+    <polygon class="rim" points="${hexOutline(1.09)}"/>${river}<text class="river" y=".25">楚河漢界</text>${land}${lines}${s.board.map((q, i) => `<g transform="translate(${xy(i)})"><circle class="spot" r=".42"/>${q ? `<circle class="side" cy=".08" r=".4"/><circle class="man p${q.p}" r=".4"/><circle class="ring r${q.p}" r=".3"/><text class="t${q.p}" y=".16">${XQ_TQ[q.p][q.t]}</text>` : ""}</g>`).join("")}</svg>`;
   box.querySelectorAll("g").forEach((g, i) => pickMove(box, s, moves, i, g, myTurn, count));
 }
 const XQ_TQ = [
