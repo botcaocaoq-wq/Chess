@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luật chơi - Chess World</title>
+<link rel="icon" href="images/logo.png">
+<style>
+body{margin:0 auto;max-width:760px;padding:16px;background:#17100b;color:#f3ead9;font:16px/1.6 system-ui,sans-serif}
+a{color:#ffc46b}details{background:#241b13;border:1px solid #4a3a28;border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:bold}button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #e8a02c;background:#c9731a;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Luật chơi</h1>
+<p><button id="copy">Chép link trang luật</button> <a href="index.html">← Vào chơi</a></p>
+
+<details id="chess"><summary>Cờ Vua</summary><ul><li>Trắng đi trước. Chiếu bí Vua đối thủ để thắng.</li><li>Có nhập thành, bắt Tốt qua đường, phong cấp.</li><li>Hòa: hết nước đi mà không bị chiếu, không đủ quân, lặp thế 3 lần, luật 50 nước, hoặc hai bên đồng ý.</li></ul></details>
+<details id="chess3"><summary>Cờ Vua 3 Người</summary><ul><li>Bàn lục giác 96 ô, mỗi người giữ một cạnh, đi lần lượt. Qua giữa bàn: nửa phải sang người bên phải, nửa trái sang người bên trái.</li><li>Đi quân như cờ vua, nhưng không có nhập thành và bắt Tốt qua đường. Tốt đi tới đáy bàn đối phương thì thành Hậu.</li><li>Ăn được Vua, hoặc đối thủ tới lượt mà hết nước đi, thì người đó bị loại và quân biến mất.</li><li>Người còn lại cuối cùng thắng.</li></ul></details>
+<details id="xq"><summary>Cờ Tướng</summary><ul><li>Đỏ đi trước. Tướng và Sĩ ở trong cung; Tượng không qua sông; hai Tướng không được đối mặt.</li><li>Mã bị cản chân; Pháo ăn quân phải nhảy qua đúng một quân; Tốt qua sông được đi ngang.</li><li>Đối thủ bị chiếu bí hoặc hết nước đi thì bạn thắng. Chiếu dai bị xử thua.</li></ul></details>
+<details id="up"><summary>Cờ Úp</summary><ul><li>Như cờ tướng, nhưng 15 quân mỗi bên (trừ Tướng) được úp và xáo ngẫu nhiên.</li><li>Quân úp đi theo vị trí đang đứng, đi xong mới lật.</li><li>Sĩ và Tượng đã lật được đi khắp bàn, kể cả qua sông.</li></ul></details>
+<details id="go"><summary>Cờ Vây</summary><ul><li>Đen đi trước, đặt quân lên giao điểm. Đám quân hết khí bị bắt.</li><li>Cấm tự sát và cấm lặp lại thế cờ cũ (Ko).</li><li>Cả hai bỏ lượt thì tính điểm: quân sống cộng đất, Trắng thêm 7,5 điểm.</li><li>Đội 2v2: mỗi người đánh 2 quân rồi tới người kế.</li></ul></details>
+<details id="shogi"><summary>Shogi</summary><ul><li>Bàn 9×9. Quân ăn được thành của bạn và có thể thả lại vào ô trống thay cho một nước đi.</li><li>Vào 3 hàng cuối thì được phong cấp (chữ đỏ).</li><li>Không thả Tốt vào cột đã có Tốt chưa phong, không thả Tốt để chiếu bí, không đặt quân vào chỗ không còn đường đi.</li><li>Chiếu bí để thắng. Lặp thế 4 lần là hòa, riêng chiếu dai thì thua.</li></ul></details>
+<details id="dam"><summary>Cờ Đam (8×8)</summary><ul><li>Đi chéo một ô về phía trước. Có quân ăn được thì bắt buộc ăn, ăn liên tiếp được.</li><li>Tới hàng cuối thành Vua, đi và ăn cả tiến lẫn lùi.</li><li>Đối thủ hết quân hoặc hết nước đi thì bạn thắng.</li></ul></details>
+<details id="jungle"><summary>Cờ Thú</summary><ul><li>Sức mạnh: Chuột 1, Mèo 2, Chó 3, Sói 4, Báo 5, Cọp 6, Sư Tử 7, Voi 8. Quân mạnh hơn hoặc bằng ăn được quân kia. Riêng Chuột ăn được Voi.</li><li>Chỉ Chuột xuống sông. Cọp và Sư Tử nhảy qua sông nếu không có Chuột chắn.</li><li>Quân địch đứng trong bẫy của bạn thì quân nào cũng ăn được.</li><li>Đưa một quân vào hang đối thủ để thắng.</li></ul></details>
+<details id="caro"><summary>Cờ Caro</summary><ul><li>Đủ 5 quân liên tiếp thì thắng. Bị chặn cả hai đầu thì chưa thắng.</li></ul></details>
+<details id="ganh"><summary>Cờ Gánh</summary><ul><li>Mỗi bên 8 quân, đi một bước theo đường kẻ.</li><li>Gánh: đi vào giữa hai quân địch thẳng hàng thì hai quân đó đổi thành quân mình.</li><li>Vây: đám quân địch hết đường đi cũng đổi thành quân mình.</li><li>Lấy hết quân đối thủ để thắng. Sau 200 nước, ai nhiều quân hơn thắng.</li><li>Bản này không áp dụng luật "mở".</li></ul></details>
+<details id="reversi"><summary>Cờ Lật</summary><ul><li>Đặt quân để kẹp quân đối thủ, quân bị kẹp đổi màu. Hết chỗ kẹp thì mất lượt.</li><li>Cuối ván ai nhiều quân hơn thắng.</li></ul></details>
+<details id="four"><summary>Cờ Thả 4 Cột</summary><ul><li>Thả quân vào cột. Ai nối được 4 quân liên tiếp trước thì thắng.</li></ul></details>
+<details id="gammon"><summary>Backgammon</summary><ul><li>Đổ 2 xúc xắc, mỗi số là một lần đi một quân. Đổ đôi được đi 4 lần. Phải dùng nhiều số nhất có thể.</li><li>Ô có từ 2 quân địch thì không vào được. Quân địch đứng lẻ bị đá ra thanh giữa và phải vào lại trước.</li><li>Khi mọi quân đã vào khu nhà thì bắt đầu đưa ra. Đưa hết 15 quân trước thì thắng.</li><li>Không có xúc xắc cược. Người thứ nhất đi trước.</li></ul></details>
+<details id="ngua"><summary>Cờ Cá Ngựa</summary><ul><li>Đổ 1 hoặc 6 mới được xuất quân. Đổ 6 được đổ tiếp.</li><li>Không nhảy qua ngựa khác. Đến đúng ô ngựa đối thủ thì đá về chuồng.</li><li>Dừng đúng cửa chuồng, rồi đổ số nào lên bậc đó.</li><li>Thắng khi 4 ngựa đứng ở bậc 6, 5, 4, 3.</li></ul></details>
+<details id="typhu"><summary>Cờ Tỷ Phú</summary><ul><li>Mỗi người có 2000k, qua ô Bắt Đầu nhận 300k. Đổ đôi được đi tiếp, đôi 3 lần thì vào tù.</li><li>Tới đất trống được mua; đất người khác thì trả tiền thuê. Đủ cả nhóm màu thì được xây nhà.</li><li>Ở tù: đổ đôi để ra, lần thứ 3 nộp 100k.</li><li>Thiếu tiền thì nhà đất tự bán nửa giá, vẫn thiếu thì phá sản.</li><li>Người cuối cùng còn lại thắng; hết 60 vòng thì người giàu nhất thắng.</li></ul></details>
+<details id="tamquoc"><summary>Cờ Tướng Tam Quốc (3 người)</summary><ul><li>Ba nước Thục, Ngụy, Ngô, mỗi nước có nửa bàn cờ tướng riêng. Đi lần lượt.</li><li>Qua sông (đường xanh đứt nét): quân ở nửa bên phải sang nước bên phải, nửa bên trái sang nước bên trái, cột giữa sang được cả hai.</li><li>Quân đi như cờ tướng. Tượng, Sĩ, Tướng không qua sông. Tốt sang đất địch thì đi ngang hoặc tiến về đáy bàn bên đó.</li><li>Mất Tướng hoặc hết nước đi thì bị loại, quân biến mất. Còn lại cuối cùng thì thắng.</li><li>Đây là bản rút gọn: không có thêm quân Cờ, Hỏa, Phong.</li></ul></details>
+<details id="pentago"><summary>Pentago (cờ xoay)</summary><ul><li>Bàn 6×6 chia 4 góc 3×3.</li><li>Mỗi lượt: đặt một quân, rồi chọn một góc xoay 90 độ.</li><li>Đủ 5 quân liên tiếp thì thắng. Nếu vừa đặt đã đủ 5 thì thắng ngay, không cần xoay.</li><li>Cả hai cùng đủ 5 sau khi xoay, hoặc hết chỗ, là hòa.</li></ul></details>
+<details id="cocho"><summary>Cờ Chó</summary><ul><li>Bàn hình vuông có hai đường chéo. Mỗi bên 2 quân ở hai góc.</li><li>Đi một bước theo đường kẻ tới điểm trống. Cạnh có chó (bên trái) không được đi.</li><li>Ai không còn đường đi thì thua. Quá 100 nước là hòa.</li></ul></details>
+<details id="cotoan"><summary>Cờ Toán Việt Nam</summary><ul><li>Bàn 9×11. Mỗi bên quân 1 đến 9 ở hàng cuối, quân 0 đứng yên phía trước quân 5.</li><li>Quân số mấy đi tối đa bấy nhiêu ô, theo ngang, dọc, chéo, không nhảy qua quân.</li><li>Ăn quân: cần 2 quân mình đứng liền nhau thẳng hàng với quân địch. Lấy hai số cộng, trừ, nhân, chia (lấy thương hoặc số dư); kết quả trên 9 thì lấy hàng đơn vị. Địch cách quân đứng trước đúng bấy nhiêu ô, đường trống, thì quân phía sau bay tới ăn.</li><li>Bắt được quân 0 hoặc đạt 20 điểm (điểm = số trên quân bị ăn) thì thắng. Sau 300 nước thì so điểm.</li></ul></details>
+<details id="tulenh"><summary>Cờ Tư Lệnh (bản rút gọn)</summary><ul><li>Bàn 11×12, có biển (2 cột trái), bờ biển (cột 3) và sông ở giữa. Đỏ đi trước.</li><li>Tư Lệnh (TL): đi ngang dọc bao xa cũng được, chỉ ăn ô sát bên. Hai Tư Lệnh không được nhìn thẳng nhau.</li><li>Bộ binh (BB), Công binh (CB): 1 ô ngang dọc. Dân quân (DQ): 1 ô mọi hướng. Xe tăng (XT): 1-2 ô ngang dọc.</li><li>Pháo (PB): 1-3 ô mọi hướng, được bắn vượt quân. Cao xạ (CX): 1 ô. Tên lửa (TLa): 1-2 ô.</li><li>Pháo, Cao xạ, Tên lửa qua sông phải đi qua cầu (cột 6, cột 8), trừ khi ăn quân.</li><li>Không quân (KQ): 1-4 ô mọi hướng, bay qua quân. Vào vùng phòng không là bị bắn; ăn quân trong vùng đó thì cả hai cùng mất.</li><li>Hải quân (HQ): 1-4 ô trên biển, bắn lên bờ trong 3 ô. Sở chỉ huy (SCH) đứng yên.</li><li>Quân chiếu được Tư Lệnh địch thành anh hùng: đi thêm 1 ô và đi được chéo.</li><li>Thắng khi ăn Tư Lệnh, chiếu bí, hoặc diệt hết Hải quân, Không quân, hoặc Lục quân (Pháo, Xe tăng, Bộ binh) của địch.</li><li>Bản rút gọn chưa có luật cõng quân và xếp chồng.</li></ul></details>
+<details id="chung"><summary>Điểm, chuỗi thắng, quản trị</summary><ul><li>Ván 1v1 với người thật được tính điểm xếp hạng.</li><li>Thắng liên tiếp 3 ván: có vương miện trên ảnh đại diện; 5 ván: vương miện tỏa sáng; 10 ván: rực lửa. Thua hoặc hòa thì mất chuỗi.</li><li>Hạng Vàng (từ 1400 điểm) có viền vàng phát sáng quanh ảnh và khung tên; hạng dưới viền nâu.</li><li>Quản trị viên có thể kết thúc trận; trận đó không tính điểm.</li></ul></details>
+
+<script>
+document.getElementById("copy").onclick = e => {
+  const link = location.href.split("#")[0];
+  navigator.clipboard.writeText(link).then(() => e.target.textContent = "Đã chép link", () => prompt("Chép link này:", link));
+};
+if (location.hash) document.getElementById(location.hash.slice(1))?.setAttribute("open", "");
+</script>
+</body>
+</html>
