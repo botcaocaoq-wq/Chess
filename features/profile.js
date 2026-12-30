@@ -2,12 +2,12 @@
 // chỉ chấp nhận ảnh nhỏ dạng data (tránh người khác chèn mã độc)
 const AVATAR_OK = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{100,30000}$/;
 // hạng Vàng (huy hiệu vàng, từ 1400 điểm ở bất kỳ loại cờ đang xem) viền vàng, còn lại viền nâu
-const isGold = id => id !== "ai" && rating(id).elo >= 1400;
+const isGold = id => !isBot(id) && rating(id).elo >= 1400;
 const avatar = (id, size = 32) => `<span class="rk ${isGold(id) ? "gold" : "wood"}">${crownWrap(id, avatarImage(id, size), size)}</span>`;
 function avatarImage(id, size) {
   const a = users[id]?.avatar;
   if (a && AVATAR_OK.test(a)) return `<img class="ava" style="width:${size}px;height:${size}px" src="${a}" alt="">`;
-  const letter = id === "ai" ? "AI" : esc((users[id]?.name || "?")[0].toUpperCase());
+  const letter = isBot(id) ? "AI" : esc((users[id]?.name || "?")[0].toUpperCase());
   return `<span class="ava" style="width:${size}px;height:${size}px;font-size:${size / 2}px">${letter}</span>`;
 }
 const saveAvatar = a => db.ref(`users/${uid}/avatar`).set(a).catch(fail);

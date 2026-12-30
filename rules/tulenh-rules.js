@@ -85,20 +85,9 @@ function tlPlay(s, m) {
   if (++s.plies >= 400) { s.winner = -1; s.why = "Quá 400 nước"; }
   else if (!tlMoves(s).length) { s.winner = p; s.why = s.check ? "Chiếu bí" : "Đối thủ hết nước đi"; }
 }
-// hình vẽ trên quân (khung -1..1)
-const TL_ICON = {
-  C: "M0-.9L.22-.3H.86L.34.08L.53.7L0 .32L-.53.7L-.34.08L-.86-.3H-.22Z",
-  I: "M-.2-.6a.22.22 0 1 0 .44 0a.22.22 0 1 0-.44 0ZM-.35-.3H.35L.3.25H.2L.25.75H.05L0 .35L-.05.75H-.25L-.2.25H-.3ZM.42-.8h.12v1.3H.42Z",
-  T: "M-.8.1H.8L.65.55H-.65ZM-.35-.35H.3L.4.05H-.45ZM.25-.25H.95V-.1H.3Z",
-  M: "M-.75.55L.55-.75L.72-.58L-.58.72ZM.75.55L-.55-.75L-.72-.58L.58.72Z",
-  E: "M-.15-.8H.15V.3H.35L.25.75Q0 .95-.25.75L-.35.3H-.15Z",
-  A: "M-.55.05L.65-.65L.8-.4L-.35.4ZM-.75.45a.33.33 0 1 0 .66 0a.33.33 0 1 0-.66 0Z",
-  G: "M-.45-.8h.18v1h-.18ZM.27-.8h.18v1h-.18ZM-.65.2H.65L.5.55H-.5Z",
-  S: "M0-.9Q.3-.55.25.1L.55.65H.15L0 .45L-.15.65H-.55L-.25.1Q-.3-.55 0-.9Z",
-  F: "M0-.85L.13-.3L.9.15V.35L.13.12L.1.5L.35.7V.82L0 .72L-.35.82V.7L-.1.5L-.13.12L-.9.35V.15L-.13-.3Z",
-  N: "M-.85.2H.85L.55.65H-.55ZM-.45-.15H.35V.2H-.45ZM-.08-.8H.08V-.15H-.08ZM.1-.75L.55-.55L.1-.4Z",
-  H: "M-.75.6V.15Q0-.65.75.15V.6H.2V.2H-.2V.6ZM-.05-.9h.1v.6h-.1ZM.05-.9l.45.15-.45.2Z"
-};
+// hình trên quân
+const TL_ART = { C: "star-medal", I: "rifle", T: "battle-tank", M: "fist", E: "wrench", A: "cannon", G: "anti-aircraft-gun", S: "missile-launcher", F: "jet-fighter", N: "battleship", H: "bunker" };
+const tlIcon = (t, x, y, w) => `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 512 512" class="tli">${ART[TL_ART[t]]}</svg>`;
 function tlDraw(box, s, myTurn, count) {
   const moves = myTurn ? tlMoves(s) : [], flip = G.seats.indexOf(uid) === 1;
   const sx = x => flip ? 10 - x : x, sy = y => flip ? 11 - y : y;
@@ -109,8 +98,8 @@ function tlDraw(box, s, myTurn, count) {
   for (let y = 0; y <= 11; y++) bg += `<line x1="0" y1="${y}" x2="10" y2="${y}"/>`;
   bg += rect(flip ? -.6 : 2.5, 5.28, flip ? 8.1 : 8.1, .44, "water");
   for (const x of [5, 7]) bg += rect(sx(x) - .28, 5.2, .56, .6, "bridge");
-  const spots = s.board.map((q, i) => `<g transform="translate(${sx(i % 11)} ${sy(i / 11 | 0)})"><circle class="spot" r=".47"/>${q ? `<circle class="man p${q.p}${q.h ? " hero" : ""}" r=".45"/><path transform="translate(0 -.08) scale(.3)" d="${TL_ICON[q.t]}"/><text y=".34">${TL_SHORT[q.t]}</text><title>${TL_NAME[q.t]}</title>` : ""}</g>`);
-  box.innerHTML = `<svg viewBox="-.6 -.6 11.2 12.2">${bg}${spots.join("")}</svg><p class="note">${Object.keys(TL_NAME).map(t => `${TL_SHORT[t]}: ${TL_NAME[t]}`).join(" · ")}</p>`;
+  const spots = s.board.map((q, i) => `<g transform="translate(${sx(i % 11)} ${sy(i / 11 | 0)})"><circle class="spot" r=".47"/>${q ? `<circle class="man p${q.p}${q.h ? " hero" : ""}" r=".46"/><circle class="inner" r=".37"/>${tlIcon(q.t, -.3, -.3, .6)}<title>${TL_NAME[q.t]}</title>` : ""}</g>`);
+  box.innerHTML = `<svg viewBox="-.6 -.6 11.2 12.2">${bg}${spots.join("")}</svg><p class="note">${Object.keys(TL_NAME).map(t => `<span><svg viewBox="0 0 512 512">${ART[TL_ART[t]]}</svg>${TL_NAME[t]}</span>`).join("")}</p>`;
   box.querySelectorAll("g").forEach((g, i) => pickMove(box, s, moves, i, g, myTurn, count));
 }
 Object.assign(EXTRA, {

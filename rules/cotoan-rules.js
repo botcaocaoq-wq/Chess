@@ -44,12 +44,19 @@ function toanPlay(s, m) {
   if (++s.plies >= 300) { s.winner = s.score[0] === s.score[1] ? -1 : s.score[0] > s.score[1] ? 0 : 1; s.why = "Hết 300 nước, tính điểm"; }
   else if (!toanMoves(s).length) { s.winner = 1 - s.turn; s.why = "Đối thủ hết nước đi"; }
 }
+// chấm trên quân: quân số mấy có bấy nhiêu chấm, quân 0 là vòng tròn
+const TOAN_DOTS = [[], [4], [3, 5], [3, 4, 5], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8], [0, 2, 3, 4, 5, 6, 8], [0, 1, 2, 3, 5, 6, 7, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8]];
+const toanFace = v => `<svg viewBox="0 0 30 30">${v ? TOAN_DOTS[v].map(k => `<circle cx="${8 + (k % 3) * 7}" cy="${8 + (k / 3 | 0) * 7}" r="2.4"/>`).join("") : '<circle class="ring" cx="15" cy="15" r="6.5"/>'}</svg>`;
 function toanDraw(box, s, myTurn, count) {
   const moves = myTurn ? toanMoves(s) : [];
   div(box, "info", `Điểm: ${EXTRA.cotoan.colors[0]} ${s.score[0]} · ${EXTRA.cotoan.colors[1]} ${s.score[1]} (đủ ${TOAN_GOAL} là thắng)`);
-  viewOrder(99).forEach(i => {
-    const q = s.board[i];
-    pickMove(box, s, moves, i, div(box, "tn" + (i === 85 || i === 13 ? " home" : ""), q ? `<span class="num p${q.p}">${q.v}</span>` : ""), myTurn, count);
+  const flip = G.seats.indexOf(uid) === 1;
+  viewOrder(99).forEach((i, v) => {
+    const q = s.board[i], x = i % 9, y = i / 9 | 0;
+    const c = div(box, "tn" + ((x + y) % 2 ? " odd" : "") + (i === 85 || i === 13 ? " home" : ""), q ? `<span class="num p${q.p}" title="Quân ${q.v}">${toanFace(q.v)}</span>` : "");
+    if (v % 9 === 0) c.insertAdjacentHTML("beforeend", `<em class="ry">${11 - y}</em>`);
+    if ((v / 9 | 0) === 10) c.insertAdjacentHTML("beforeend", `<em class="rx">${"abcdefghi"[x]}</em>`);
+    pickMove(box, s, moves, i, c, myTurn, count);
   });
 }
 Object.assign(EXTRA, {

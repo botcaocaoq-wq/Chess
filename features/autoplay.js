@@ -4,6 +4,7 @@ let autoOn = false, autoGame = null, autoTimer = null;
 const pickOne = a => a[Math.floor(Math.random() * a.length)];
 function randomMove(st) {
   const type = G.type;
+  if (isCard(type)) return pickOne(EXTRA[type].legal(st));
   if (type === "chess") return pickOne(st.moves({ verbose: true }).map(m => m.from + m.to + (m.promotion || "")));
   if (isXq(type)) return pickOne(xqAllMoves(st));
   if (type === "go" || type === "go2") {

@@ -6,11 +6,11 @@ const fresh = () => ({ elo: 1000, w: 0, l: 0, d: 0 });
 let db, auth, uid, users = {}, online = {}, rooms = {}, tab = "chess", gid = null, G = null, sel = null, listeners = [], offset = 0;
 const now = () => Date.now() + offset;
 const watch = (path, fn) => { const r = db.ref(path); r.on("value", s => fn(s.val()), fail); listeners.push(r); };
-const nameOf = id => id === "ai" ? (G?.type === "chess" ? "AI Stockfish" : "AI cơ bản") : users[id]?.name || "?";
+const nameOf = id => isBot(id) ? (id.startsWith("team") ? teamName(id) : botName(id)) : users[id]?.name || "?";
 const isXq = t => t === "xq" || t === "up";
-const NAMES = { chess: "Cờ Vua", xq: "Cờ Tướng", up: "Cờ Úp", go: "Cờ Vây", caro: "Cờ Caro", dam: "Cờ Đam", reversi: "Cờ Lật", four: "Cờ Thả 4 Cột", shogi: "Shogi", jungle: "Cờ Thú", ganh: "Cờ Gánh", gammon: "Backgammon", pentago: "Pentago", cocho: "Cờ Chó", cotoan: "Cờ Toán", tulenh: "Cờ Tư Lệnh" };
-const isMulti = t => t === "ngua" || t === "typhu" || t === "chess3" || t === "tamquoc";
-const modeName = g => g.type !== "go" && NAMES[g.type] ? NAMES[g.type] : g.type === "typhu" ? "Cờ Tỷ Phú" : g.type === "chess3" ? "Cờ Vua 3 Người" : g.type === "tamquoc" ? "Cờ Tướng Tam Quốc" : g.type === "ngua" ? "Cờ Cá Ngựa" : `Cờ Vây ${g.size}×${g.size}${g.type === "go2" ? " đội 2v2" : ""}`;
+const NAMES = { chess: "Cờ Vua", xq: "Cờ Tướng", up: "Cờ Úp", go: "Cờ Vây", caro: "Cờ Caro", dam: "Cờ Đam", reversi: "Cờ Lật", four: "Cờ Thả 4 Cột", shogi: "Shogi", jungle: "Cờ Thú", ganh: "Cờ Gánh", gammon: "Backgammon", pentago: "Pentago", xo: "Cờ XO", cotoan: "Cờ Toán", tulenh: "Cờ Tư Lệnh" };
+const isMulti = t => ["ngua", "typhu", "chess3", "tamquoc", "tienlen", "baimau"].includes(t);
+const modeName = g => g.type !== "go" && NAMES[g.type] ? NAMES[g.type] : g.type === "typhu" ? "Cờ Tỷ Phú" : g.type === "chess3" ? "Cờ Vua 3 Người" : g.type === "tamquoc" ? "Cờ Tướng Tam Quốc" : g.type === "ngua" ? "Cờ Cá Ngựa" : g.type === "tienlen" ? "Tiến Lên miền " + (g.variant === "bac" ? "Bắc" : "Nam") : g.type === "baimau" ? "Bài Màu" : `Cờ Vây ${g.size}×${g.size}${g.type === "go2" ? " đội 2v2" : ""}`;
 const inGame = () => !!(G && !G.result);
 
 // huy hiệu hạng: 5 bậc bạc rồi 5 bậc vàng
