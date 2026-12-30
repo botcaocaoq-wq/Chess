@@ -18,7 +18,8 @@ CẤU TRÚC
 MỚI: rules/more-rules.js (caro, cờ lật, thả 4, cờ đam), rules/monopoly-rules.js (tỷ phú),
   features/admin.js, chat.js, music.js (đổi bài: thay file audio/background.mp3), notify.js, catalog.js.
   Quản trị viên: bấm nút "Quản trị" và nhập khóa (khóa được kiểm tra bởi Firebase Rules).
-  audio/  nhạc nền
+  audio/  nhạc nền (admin có thể đổi ngay trong web, lưu ở Firebase)
+  features/gobot.js: máy cờ vây. features/hint.js: quyền streak. rules/cards-rules.js: bài.
 
 BẢN CHESS WORLD
   Luật từng loại cờ: luat.html (web: /luat.html). Cờ mới: rules/pentago-chocho, cotoan, tulenh, tamquoc, chess3.
@@ -40,3 +41,5 @@ LƯU Ý
   - 2v2, cá ngựa và đấu máy không tính điểm xếp hạng.
   - Đấu máy: cờ vua dùng chess-api.com (Stockfish); cờ khác dùng AI cơ bản viết sẵn.
   - Hình trên bàn cờ: game-icons.net (CC BY 3.0).
+
+  - Bài và điểm số nằm ở dữ liệu trình duyệt đọc được, người rành kỹ thuật có thể xem hoặc sửa.
